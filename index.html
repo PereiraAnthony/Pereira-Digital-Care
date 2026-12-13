@@ -988,7 +988,7 @@
   ====================================================================== -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby-c3vMZdCVj4nwUFT6DG9_OfVs3zcPLWrKL9plZ4oY1muy_eL2Ez12zR1PRXFR1oLl9w/exec";
-
+    const WEB3FORMS_ACCESS_KEY = "18124b19-2d1b-4cee-9c77-c6aa72b6047e";
     let currentUser = null;
     let isDemo = false;
     let appState = { websites: [], historico: [], chamados: [], atividades: [], notificacoes: [], clientes: [] };
@@ -1586,11 +1586,42 @@
       await syncRealData();
     }
 
-    function handleContactSubmit(e) {
+   async function handleContactSubmit(e) {
       e.preventDefault();
-      document.getElementById('contact-form-card').classList.add('hidden');
-      document.getElementById('contact-success-card').classList.remove('hidden');
-      lucide.createIcons();
+
+      const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: "Novo contato — Pereira Digital Care",
+        from_name: "Pereira Digital Care",
+        nome_empresa: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        assunto: document.getElementById('contact-topic').value,
+        website: document.getElementById('contact-site').value || "Não informado",
+        mensagem: document.getElementById('contact-message').value
+      };
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          document.getElementById('contact-form-card').classList.add('hidden');
+          document.getElementById('contact-success-card').classList.remove('hidden');
+          lucide.createIcons();
+        } else {
+          alert(data.message || "Não foi possível enviar a mensagem pelo Web3Forms.");
+        }
+      } catch (err) {
+        alert("Erro de conexão ao enviar a mensagem. Tente novamente.");
+      }
     }
 
     function resetContactForm() {
