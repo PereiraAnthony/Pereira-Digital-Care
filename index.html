@@ -1315,37 +1315,85 @@
       badge.classList.toggle('hidden', pending === 0);
     }
 
+    function formatCuiabaDateTime(value) {
+      if (!value) return '';
+
+      // Se já vier no formato curto "DD/MM" ou "DD/MM HH:mm", mantém ou normaliza
+      const str = String(value).trim();
+      const date = new Date(str);
+
+      if (Number.isNaN(date.getTime())) {
+        return str;
+      }
+
+      const parts = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Cuiaba',
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(date);
+
+      const getPart = (type) => parts.find(p => p.type === type)?.value || '';
+      return `${getPart('day')}/${getPart('month')} ${getPart('hour')}:${getPart('minute')}`;
+    }
+
    function renderCharts() {
       try {
-        const hist = (appState.historico || []).slice(-10);
-        const labels = hist.map(h => h.data);
-        const latencies = hist.map(h => h.latencia_ms);
-        const mobScores = hist.map(h => h.score_mobile);
+      const hist = appState.historico.slice(-10);
+      const labels = hist.map(h => formatCuiabaDateTime(h.data));
+      const latencies = hist.map(h => h.latencia_ms);
+      const mobScores = hist.map(h => h.score_mobile);
 
-        const canvas1 = document.getElementById('latencyChart');
-        if (canvas1 && typeof Chart !== 'undefined') {
-          const ctx1 = canvas1.getContext('2d');
-          if (latencyChartInstance) latencyChartInstance.destroy();
-          latencyChartInstance = new Chart(ctx1, {
-            type: 'line',
-            data: {
-              labels,
-              datasets: [
-                { label: 'Latência (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.35, fill: true },
-                { label: 'Score Mobile', data: mobScores, borderColor: '#7dd3fc', tension: 0.35 }
-              ]
-            },
-            options: {
-              responsive: true, maintainAspectRatio: false,
-              plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
-              scales: {
-                x: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                y: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+      const ctx1 = document.getElementById('latencyChart').getContext('2d');
+      if (latencyChartInstance) latencyChartInstance.destroy();
+      latencyChartInstance = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Latência (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.35, fill: true },
+            { label: 'Score Mobile', data: mobScores, borderColor: '#7dd3fc', tension: 0.35 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: { labels: { color: '#a1a1aa', font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  if (!items.length) return '';
+                  return `Medição (Cuiabá): ${items[0].label}`;
+                }
               }
             }
-          });
+          },
+          scales: {
+            x: {
+              ticks: {
+                color: '#a1a1aa',
+                font: { size: 11 },
+                maxRotation: 35,
+                minRotation: 0,
+                autoSkip: true,
+                maxTicksLimit: 8
+              },
+              grid: { color: 'rgba(255,255,255,0.05)' }
+            },
+            y: {
+              ticks: { color: '#71717a' },
+              grid: { color: 'rgba(255,255,255,0.05)' }
+            }
+          }
         }
-
+      });
         const site = (appState.websites && appState.websites[0]) || { score_mobile: 0, score_desktop: 0, score_seo: 0, score_acessibilidade: 0 };
         const canvas2 = document.getElementById('scoresChart');
         if (canvas2 && typeof Chart !== 'undefined') {
