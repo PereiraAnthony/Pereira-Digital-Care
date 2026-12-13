@@ -397,26 +397,179 @@
     </section>
 
     <!-- CTA & Rodapé -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10 text-center">
-      <div class="max-w-2xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mb-4">
-          Mantenha sua presença digital avançando.
-        </h2>
-        <p class="text-zinc-400 mb-8">Estruture o acompanhamento técnico, a performance e o suporte dos seus projetos web.</p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <button onclick="openLoginModal()" class="px-7 py-3.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium text-sm shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
-            Iniciar Digital Care
-          </button>
-          <button onclick="startDemoMode()" class="px-7 py-3.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-zinc-200 font-medium text-sm border border-white/15 transition">
-            Testar Live Demo
-          </button>
+ <!-- Seção de Contato & Rodapé -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10 overflow-hidden">
+      <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[300px] bg-sky-500/[0.07] blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Coluna Esquerda (lg:col-span-5): Informações & Canais -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-950/20 border border-sky-400/20 text-xs font-semibold uppercase tracking-widest text-sky-300/90">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+              Canal de Atendimento
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+              Fale com a Pereira Digital Care
+            </h2>
+
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Solicite uma avaliação técnica, tire dúvidas sobre planos de manutenção contínua ou solicite acesso ao portal do cliente.
+            </p>
+
+            <div class="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
+              <a href="mailto:contato.anthonypereira@gmail.com" class="py-4 flex items-center gap-3.5 text-sm text-zinc-300 hover:text-sky-300 transition group">
+                <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0" stroke-width="1.5"></i>
+                <span class="font-mono text-xs sm:text-sm">contato.anthonypereira@gmail.com</span>
+              </a>
+
+              <a href="https://www.instagram.com/pereiranthony.co" target="_blank" rel="noopener noreferrer" class="py-4 flex items-center gap-3.5 text-sm text-zinc-300 hover:text-sky-300 transition group">
+                <i data-lucide="instagram" class="w-4 h-4 text-sky-400 shrink-0" stroke-width="1.5"></i>
+                <span>Instagram Profissional: <strong class="font-medium text-zinc-200 group-hover:text-sky-300">@pereiraanthony.co</strong></span>
+              </a>
+
+              <a href="https://www.instagram.com/zfelipeanthony" target="_blank" rel="noopener noreferrer" class="py-4 flex items-center gap-3.5 text-sm text-zinc-300 hover:text-sky-300 transition group">
+                <i data-lucide="at-sign" class="w-4 h-4 text-sky-400 shrink-0" stroke-width="1.5"></i>
+                <span>Instagram Pessoal: <strong class="font-medium text-zinc-200 group-hover:text-sky-300">@zfelipeanthony</strong></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita (lg:col-span-7): Formulário & Confirmação -->
+          <div class="lg:col-span-7">
+            <div id="contact-form-card" class="premium-card rounded-sm p-8 sm:p-10">
+              <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Nome / Empresa</label>
+                    <input id="contact-name" type="text" required placeholder="Seu nome ou empresa" class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">E-mail para Retorno</label>
+                    <input id="contact-email" type="email" required placeholder="voce@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-topic" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Assunto</label>
+                    <select id="contact-topic" class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none">
+                      <option value="Avaliação de Plano">Avaliação de Plano Digital Care</option>
+                      <option value="Solicitação de Acesso">Solicitação de Acesso ao Portal</option>
+                      <option value="Suporte & Manutenção">Suporte & Manutenção de Website</option>
+                      <option value="Outro">Outros Assuntos</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contact-site" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">URL do Website (Opcional)</label>
+                    <input id="contact-site" type="url" placeholder="https://seusite.com.br" class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Mensagem</label>
+                  <textarea id="contact-message" rows="4" required placeholder="Conte detalhes sobre o site, necessidades de manutenção ou objetivo..." class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button type="submit" class="px-7 py-3.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium text-sm shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
+                    Enviar Mensagem
+                  </button>
+                  <button type="button" onclick="openLoginModal()" class="text-xs text-zinc-400 hover:text-sky-300 transition">
+                    Já possui conta? Acessar Área do Cliente →
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Estado de Confirmação -->
+            <div id="contact-success-card" class="hidden premium-card rounded-sm p-8 sm:p-10 border-sky-400/30">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-400" stroke-width="1.5"></i>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="text-lg font-semibold text-white">Mensagem registrada com sucesso</h3>
+                  <p class="text-sm text-zinc-400 leading-relaxed">
+                    Recebemos sua solicitação. O retorno técnico é realizado em até <strong class="text-zinc-200">1 dia útil</strong> através do e-mail informado ou pelos canais oficiais.
+                  </p>
+                  <button type="button" onclick="resetContactForm()" class="pt-2 text-xs font-medium text-sky-400 hover:text-sky-300 transition">
+                    Enviar nova mensagem →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <footer class="mt-16 pt-8 border-t border-white/[0.06] text-xs text-zinc-500">
-        © 2026 Pereira Anthony Co. | Technologies — Pereira Digital Care.
-      </footer>
     </section>
-  </div>
+
+    <!-- Rodapé Institucional -->
+    <footer class="bg-[#07090d] border-t border-white/[0.06] relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.06]">
+          <!-- Marca & Monograma -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <img src="/Pereira-Anthony-Co.-Technologies/monograma.png" alt="Monograma Pereira Anthony Co. | Technologies" class="w-10 h-10 rounded-sm object-contain bg-[#050608] border border-white/[0.08] p-1" />
+              <div>
+                <div class="text-sm font-semibold text-white">Pereira Anthony Co. | Technologies</div>
+                <div class="text-xs text-zinc-400">Fundador: Anthony Felipe Pereira da Silva</div>
+              </div>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed max-w-md">
+              Plataforma Pereira Digital Care — manutenção contínua, monitoramento técnico e evolução estruturada de websites e infraestruturas digitais.
+            </p>
+          </div>
+
+          <!-- Navegação -->
+          <div class="md:col-span-3 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Navegação</div>
+            <ul class="space-y-2 text-xs text-zinc-400">
+              <li><a href="#philosophy" class="hover:text-sky-300 transition">Filosofia</a></li>
+              <li><a href="#services" class="hover:text-sky-300 transition">Serviços</a></li>
+              <li><a href="#process" class="hover:text-sky-300 transition">Como Funciona</a></li>
+              <li><a href="#plans" class="hover:text-sky-300 transition">Planos</a></li>
+              <li><a href="#faq" class="hover:text-sky-300 transition">FAQ</a></li>
+              <li><a href="#contact" class="hover:text-sky-300 transition">Contato</a></li>
+            </ul>
+          </div>
+
+          <!-- Canais & Acesso -->
+          <div class="md:col-span-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Canais Oficiais</div>
+            <ul class="space-y-2.5 text-xs text-zinc-400">
+              <li>
+                <a href="mailto:contato.anthonypereira@gmail.com" class="hover:text-sky-300 transition font-mono">contato.anthonypereira@gmail.com</a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/pereiranthony.co" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">Instagram: @pereiraanthony.co</a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/zfelipeanthony" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">Instagram Pessoal: @zfelipeanthony</a>
+              </li>
+              <li class="pt-1 flex items-center gap-4">
+                <button type="button" onclick="startDemoMode()" class="text-sky-400 hover:text-sky-300 font-medium transition">Live Demo ↗</button>
+                <button type="button" onclick="openLoginModal()" class="text-zinc-200 hover:text-sky-300 font-medium transition">Área do Cliente →</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Direitos, Política de Privacidade e Termos e Condições -->
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <div>
+            © 2026 Pereira Anthony Co. | Technologies — Anthony Felipe Pereira da Silva. Todos os direitos reservados.
+          </div>
+          <div class="flex items-center gap-6">
+            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-sky-300 transition">Política de Privacidade</button>
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-sky-300 transition">Termos e Condições</button>
+          </div>
+        </div>
+      </div>
+    </footer>
 
   <!-- =====================================================================
        2. MODAL DE LOGIN (SEM CADASTRO PÚBLICO E SEM RECUPERAÇÃO AUTOMÁTICA)
@@ -765,6 +918,29 @@
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+    <!-- =====================================================================
+       MODAL INSTITUCIONAL: POLÍTICA DE PRIVACIDADE & TERMOS E CONDIÇÕES
+  ====================================================================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050608]/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-2xl premium-card rounded-sm p-6 sm:p-8 max-h-[85vh] overflow-y-auto relative">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Pereira Anthony Co. | Technologies</span>
+          <h3 id="legal-modal-title" class="text-lg font-semibold text-white mt-0.5">Política de Privacidade</h3>
+        </div>
+        <button type="button" onclick="closeLegalModal()" class="text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i>
+        </button>
+      </div>
+      <div id="legal-modal-content" class="space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-white/[0.06] flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-xs font-medium hover:opacity-95 transition">
+          Fechar
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1408,6 +1584,52 @@
       btn.textContent = 'Cadastrar e Rodar Primeira Análise';
       closeAddSiteModal();
       await syncRealData();
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-form-card').classList.add('hidden');
+      document.getElementById('contact-success-card').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function resetContactForm() {
+      const form = document.querySelector('#contact-form-card form');
+      if (form) form.reset();
+      document.getElementById('contact-success-card').classList.add('hidden');
+      document.getElementById('contact-form-card').classList.remove('hidden');
+    }
+
+    function openLegalModal(type) {
+      const titleEl = document.getElementById('legal-modal-title');
+      const contentEl = document.getElementById('legal-modal-content');
+
+      if (type === 'privacy') {
+        titleEl.textContent = 'Política de Privacidade';
+        contentEl.innerHTML = `
+          <p>A <strong class="text-zinc-200">Pereira Anthony Co. | Technologies</strong>, sob responsabilidade de <strong class="text-zinc-200">Anthony Felipe Pereira da Silva</strong>, trata os dados informados nesta plataforma exclusivamente para fins de atendimento, suporte técnico, comunicação institucional e operação do serviço <strong class="text-zinc-200">Pereira Digital Care</strong>.</p>
+          <p>Credenciais de acesso aos painéis de clientes são provisionadas manualmente e não há abertura de cadastro público. Solicitações de alteração de senha enviadas pelo painel são registradas para execução administrativa.</p>
+          <p>Para solicitações relacionadas aos seus dados ou privacidade, entre em contato pelo e-mail <span class="font-mono text-sky-300">contato.anthonypereira@gmail.com</span>.</p>
+        `;
+      } else {
+        titleEl.textContent = 'Termos e Condições';
+        contentEl.innerHTML = `
+          <p>O uso da plataforma <strong class="text-zinc-200">Pereira Digital Care</strong>, operada pela <strong class="text-zinc-200">Pereira Anthony Co. | Technologies</strong>, está sujeito às condições acordadas na contratação de cada plano ou serviço de manutenção digital.</p>
+          <p>O ambiente <strong class="text-zinc-200">Live Demo</strong> exibe dados fictícios exclusivamente para demonstração técnica e avaliação de interface, não refletindo métricas ou registros de clientes reais.</p>
+          <p>É vedado o uso indevido, tentativa de acesso não autorizado ou reprodução não autorizada da estrutura e materiais proprietários da plataforma.</p>
+        `;
+      }
+
+      const modal = document.getElementById('legal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
   </script>
 </body>
