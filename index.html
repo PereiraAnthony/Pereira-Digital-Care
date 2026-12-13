@@ -1,315 +1,419 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pereira Digital Care — Continuous Digital Maintenance & Monitoring</title>
+  <title>Pereira Digital Care — Manutenção & Monitoramento Digital Contínuo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); }
-    @keyframes pulse-ring { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
-    .badge-pulse::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #ef4444; animation: pulse-ring 1.5s infinite; }
+    html {
+      scroll-behavior: smooth;
+      background-color: #050608;
+      color: #f4f4f5;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050608;
+      color: #f4f4f5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 78, 122, 0.22), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 30%, rgba(30, 41, 59, 0.18), transparent);
+    }
+
+    ::selection {
+      background-color: #38bdf8;
+      color: #050608;
+    }
+
+    .bg-tech-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+    }
+
+    .premium-card {
+      background: linear-gradient(180deg, rgba(24, 27, 34, 0.75) 0%, rgba(12, 14, 18, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .premium-card:hover {
+      border-color: rgba(148, 163, 184, 0.3);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        0 20px 40px -20px rgba(30, 58, 138, 0.25);
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(.8); opacity: .8; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .badge-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #ef4444;
+      animation: pulse-ring 1.5s infinite;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-[#050608] text-zinc-100 antialiased selection:bg-sky-400 selection:text-[#050608]">
 
   <!-- =====================================================================
-       1. WEBSITE COMERCIAL (LANDING PAGE & SUBPÁGINAS)
+       1. WEBSITE COMERCIAL (LANDING PAGE & SEÇÕES)
   ====================================================================== -->
-  <div id="public-site">
+  <div id="public-site" class="relative">
+    <!-- Grade Técnica de Fundo -->
+    <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
+
     <!-- Header -->
-    <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-800/80">
+    <header class="fixed top-0 inset-x-0 z-50 bg-[#080a0f]/85 backdrop-blur-xl border-b border-white/[0.06]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-white">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
-            <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+        <a href="#" class="flex items-center gap-2.5 font-semibold text-base tracking-tight text-white">
+          <div class="w-9 h-9 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
           </div>
           <span>Pereira <span class="text-sky-400">Digital Care</span></span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-          <a href="#philosophy" class="hover:text-white transition">Philosophy</a>
-          <a href="#services" class="hover:text-white transition">Services</a>
-          <a href="#process" class="hover:text-white transition">How It Works</a>
-          <a href="#plans" class="hover:text-white transition">Plans</a>
-          <a href="#faq" class="hover:text-white transition">FAQ</a>
-          <a href="#contact" class="hover:text-white transition">Contact</a>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+          <a href="#philosophy" class="hover:text-sky-300 transition">Filosofia</a>
+          <a href="#services" class="hover:text-sky-300 transition">Serviços</a>
+          <a href="#process" class="hover:text-sky-300 transition">Como Funciona</a>
+          <a href="#plans" class="hover:text-sky-300 transition">Planos</a>
+          <a href="#faq" class="hover:text-sky-300 transition">FAQ</a>
+          <a href="#contact" class="hover:text-sky-300 transition">Contato</a>
         </nav>
 
         <div class="flex items-center gap-3">
-          <button onclick="startDemoMode()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 transition">
-            <i data-lucide="play-circle" class="w-4 h-4"></i> Live Demo
+          <button onclick="startDemoMode()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-zinc-200 border border-white/15 transition">
+            <i data-lucide="play-circle" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Live Demo ↗
           </button>
-          <button onclick="openLoginModal()" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white shadow-lg shadow-sky-600/20 transition">
-            <i data-lucide="lock" class="w-4 h-4"></i> Client Area
+          <button onclick="openLoginModal()" class="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
+            <i data-lucide="lock" class="w-4 h-4 text-zinc-950" stroke-width="1.5"></i> Área do Cliente
           </button>
         </div>
       </div>
     </header>
 
     <!-- Hero -->
-    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <section class="pt-32 pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden z-10">
+      <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/[0.07] blur-[120px] rounded-full pointer-events-none"></div>
       <div class="max-w-4xl mx-auto text-center relative">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-sky-400 mb-6">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Continuous Website Maintenance & Infrastructure Care
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-950/20 border border-sky-400/20 text-xs font-semibold uppercase tracking-widest text-sky-400/90 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          Manutenção Contínua & Cuidado com Infraestrutura Digital
         </div>
-        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
-          Your Digital Presence.<br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Always Evolving.</span>
+        <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.1] bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mb-6">
+          Sua Presença Digital.<br />
+          Sempre em Evolução.
         </h1>
-        <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Continuous digital care for websites and platforms. Maintenance, optimization and support designed to keep your digital infrastructure evolving.
+        <p class="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+          Cuidado digital contínuo para websites e plataformas. Manutenção, otimização e suporte estruturados para manter sua infraestrutura digital evoluindo com segurança.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#services" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-lg shadow-sky-600/25 transition">
-            Explore Digital Care
+          <a href="#services" class="w-full sm:w-auto px-7 py-3.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium text-sm shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
+            Explorar Digital Care
           </a>
-          <button onclick="startDemoMode()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 flex items-center justify-center gap-2 transition">
-            <i data-lucide="layout-dashboard" class="w-5 h-5 text-sky-400"></i>
-            Explore Dashboard Demo
+          <button onclick="startDemoMode()" class="w-full sm:w-auto px-7 py-3.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-zinc-200 font-medium text-sm border border-white/15 flex items-center justify-center gap-2 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
+            Explorar Demonstração do Dashboard
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Philosophy -->
-    <section id="philosophy" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900 bg-slate-900/30">
+    <!-- Seção 2: Filosofia -->
+    <section id="philosophy" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10">
       <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Digital Care Philosophy</span>
-          <h2 class="text-3xl font-bold text-white mt-2 mb-5">Launching a website is just the starting line.</h2>
-          <p class="text-slate-400 leading-relaxed mb-4">
-            Digital assets degrade over time without structured oversight. Browser updates, security vulnerabilities, broken scripts, and outdated content silently erode trust and conversion rates.
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Filosofia Digital Care</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mt-2 mb-5">
+            Publicar um site é apenas o ponto de partida.
+          </h2>
+          <p class="text-zinc-400 leading-relaxed mb-4">
+            Ativos digitais perdem desempenho e estabilidade ao longo do tempo sem acompanhamento técnico. Mudanças em navegadores, falhas de segurança, scripts desatualizados e conteúdos antigos afetam diretamente a confiança e a conversão.
           </p>
-          <p class="text-slate-400 leading-relaxed">
-            Pereira Digital Care replaces reactive emergency fixes with proactive monitoring, scheduled technical updates, and transparent reporting.
+          <p class="text-zinc-400 leading-relaxed">
+            O Pereira Digital Care substitui correções de emergência por monitoramento preventivo, atualizações técnicas programadas e relatórios transparentes.
           </p>
         </div>
         <div class="grid grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-            <i data-lucide="activity" class="w-7 h-7 text-emerald-400 mb-3"></i>
-            <h3 class="font-semibold text-white">99.9% Uptime</h3>
-            <p class="text-xs text-slate-400 mt-1">Automated availability & latency checks around the clock.</p>
+          <div class="premium-card p-5 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-3">
+              <i data-lucide="activity" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="font-semibold text-white text-sm">Disponibilidade & Latência</h3>
+            <p class="text-xs text-zinc-400 mt-1">Verificações contínuas de resposta e estabilidade do servidor.</p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-            <i data-lucide="zap" class="w-7 h-7 text-amber-400 mb-3"></i>
-            <h3 class="font-semibold text-white">Core Web Vitals</h3>
-            <p class="text-xs text-slate-400 mt-1">Continuous PageSpeed & mobile responsiveness tracking.</p>
+          <div class="premium-card p-5 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-3">
+              <i data-lucide="zap" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="font-semibold text-white text-sm">Core Web Vitals</h3>
+            <p class="text-xs text-zinc-400 mt-1">Acompanhamento de PageSpeed, LCP, CLS e responsividade.</p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-            <i data-lucide="shield" class="w-7 h-7 text-sky-400 mb-3"></i>
-            <h3 class="font-semibold text-white">Security & SSL</h3>
-            <p class="text-xs text-slate-400 mt-1">Certificate validation, backups, and vulnerability prevention.</p>
+          <div class="premium-card p-5 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-3">
+              <i data-lucide="shield" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="font-semibold text-white text-sm">Segurança & SSL</h3>
+            <p class="text-xs text-zinc-400 mt-1">Validação de certificados, backups e prevenção de falhas.</p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-            <i data-lucide="git-branch" class="w-7 h-7 text-indigo-400 mb-3"></i>
-            <h3 class="font-semibold text-white">Structured Evolution</h3>
-            <p class="text-xs text-slate-400 mt-1">Centralized request pipeline for content & feature updates.</p>
+          <div class="premium-card p-5 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-3">
+              <i data-lucide="git-branch" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="font-semibold text-white text-sm">Evolução Estruturada</h3>
+            <p class="text-xs text-zinc-400 mt-1">Fila centralizada de solicitações de conteúdo e melhorias.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Services -->
-    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
+    <!-- Seção 3: Serviços -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Core Capabilities</span>
-          <h2 class="text-3xl font-bold text-white mt-2">Comprehensive Care Services</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Capacidades Técnicas</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mt-2">
+            Serviços de Cuidado Digital
+          </h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition">
-            <i data-lucide="wrench" class="w-8 h-8 text-sky-400 mb-4"></i>
-            <h3 class="text-lg font-semibold text-white mb-2">Website Maintenance</h3>
-            <p class="text-sm text-slate-400">Routine health checks, link integrity verification, layout consistency, and proactive bug resolution.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-4">
+              <i data-lucide="wrench" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Manutenção de Websites</h3>
+            <p class="text-sm text-zinc-400">Checagens periódicas de integridade, revisão de links, consistência visual e resolução preventiva de falhas.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition">
-            <i data-lucide="refresh-cw" class="w-8 h-8 text-indigo-400 mb-4"></i>
-            <h3 class="text-lg font-semibold text-white mb-2">Technical Updates</h3>
-            <p class="text-sm text-slate-400">Safe dependency upgrades, framework patches, and third-party API compatibility adjustments.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-4">
+              <i data-lucide="refresh-cw" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Atualizações Técnicas</h3>
+            <p class="text-sm text-zinc-400">Atualização segura de dependências, ajustes de compatibilidade e evolução estrutural do código.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition">
-            <i data-lucide="gauge" class="w-8 h-8 text-emerald-400 mb-4"></i>
-            <h3 class="text-lg font-semibold text-white mb-2">Performance Optimization</h3>
-            <p class="text-sm text-slate-400">Image compression, asset caching, script minification, and Google PageSpeed score improvements.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-4">
+              <i data-lucide="gauge" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Otimização de Performance</h3>
+            <p class="text-sm text-zinc-400">Compressão de imagens, políticas de cache, redução de gargalos e melhoria contínua no Google PageSpeed.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition">
-            <i data-lucide="lock" class="w-8 h-8 text-rose-400 mb-4"></i>
-            <h3 class="text-lg font-semibold text-white mb-2">Security Maintenance</h3>
-            <p class="text-sm text-slate-400">SSL certificate monitoring, automated off-site backups, and access hardening.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-4">
+              <i data-lucide="lock" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Manutenção de Segurança</h3>
+            <p class="text-sm text-zinc-400">Monitoramento de SSL/HTTPS, registro de backups e reforço de boas práticas de acesso.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition">
-            <i data-lucide="file-edit" class="w-8 h-8 text-amber-400 mb-4"></i>
-            <h3 class="text-lg font-semibold text-white mb-2">Content Updates</h3>
-            <p class="text-sm text-slate-400">Fast turnaround on copy revisions, new landing sections, banner replacements, and portfolio additions.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-4">
+              <i data-lucide="file-edit" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Atualizações de Conteúdo</h3>
+            <p class="text-sm text-zinc-400">Agilidade para alterações de textos, novas seções, troca de banners, páginas e informações institucionais.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition">
-            <i data-lucide="life-buoy" class="w-8 h-8 text-cyan-400 mb-4"></i>
-            <h3 class="text-lg font-semibold text-white mb-2">Technical Support</h3>
-            <p class="text-sm text-slate-400">Direct ticket system inside your Client Dashboard with categorized priority tracking.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center mb-4">
+              <i data-lucide="life-buoy" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-2">Suporte Técnico</h3>
+            <p class="text-sm text-zinc-400">Canal direto de chamados categorizados dentro do painel do cliente com acompanhamento de status e resposta.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: How It Works -->
-    <section id="process" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900 bg-slate-900/30">
+    <!-- Seção 4: Como Funciona -->
+    <section id="process" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Workflow</span>
-          <h2 class="text-3xl font-bold text-white mt-2">How Digital Care Works</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Fluxo Operacional</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mt-2">
+            Como o Digital Care Funciona
+          </h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 relative">
-            <span class="text-4xl font-bold text-slate-800 absolute top-4 right-5">01</span>
-            <h3 class="text-lg font-semibold text-white mb-2">Assessment</h3>
-            <p class="text-sm text-slate-400">Full technical audit of speed, hosting, SSL, and codebase structure.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <span class="text-xs font-mono text-sky-400 block mb-3">01 // DIAGNÓSTICO</span>
+            <h3 class="text-base font-semibold text-white mb-2">Avaliação</h3>
+            <p class="text-sm text-zinc-400">Auditoria técnica inicial de velocidade, hospedagem, SSL e estrutura do site.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 relative">
-            <span class="text-4xl font-bold text-slate-800 absolute top-4 right-5">02</span>
-            <h3 class="text-lg font-semibold text-white mb-2">Care Plan</h3>
-            <p class="text-sm text-slate-400">Tailored maintenance cadence aligned with your platform's criticality.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <span class="text-xs font-mono text-sky-400 block mb-3">02 // ALINHAMENTO</span>
+            <h3 class="text-base font-semibold text-white mb-2">Plano de Cuidado</h3>
+            <p class="text-sm text-zinc-400">Definição da frequência de manutenção e escopo adequado ao projeto.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 relative">
-            <span class="text-4xl font-bold text-slate-800 absolute top-4 right-5">03</span>
-            <h3 class="text-lg font-semibold text-white mb-2">Monitoring</h3>
-            <p class="text-sm text-slate-400">Automated uptime checks, PageSpeed audits, and logged maintenance actions.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <span class="text-xs font-mono text-sky-400 block mb-3">03 // TELEMETRIA</span>
+            <h3 class="text-base font-semibold text-white mb-2">Monitoramento</h3>
+            <p class="text-sm text-zinc-400">Coleta automatizada de latência, PageSpeed e registro de manutenções.</p>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 relative">
-            <span class="text-4xl font-bold text-slate-800 absolute top-4 right-5">04</span>
-            <h3 class="text-lg font-semibold text-white mb-2">Improvement</h3>
-            <p class="text-sm text-slate-400">Continuous iterative upgrades submitted directly through your client portal.</p>
+          <div class="premium-card p-6 rounded-sm">
+            <span class="text-xs font-mono text-sky-400 block mb-3">04 // EVOLUÇÃO</span>
+            <h3 class="text-base font-semibold text-white mb-2">Melhoria Contínua</h3>
+            <p class="text-sm text-zinc-400">Execução contínua de ajustes e solicitações enviadas no portal do cliente.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Client Dashboard Preview -->
-    <section class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
-      <div class="max-w-5xl mx-auto rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-8 sm:p-12 text-center shadow-2xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Interactive Client Portal</span>
-        <h2 class="text-3xl font-bold text-white mt-2 mb-4">Complete Visibility Into Your Digital Infrastructure</h2>
-        <p class="text-slate-400 max-w-2xl mx-auto mb-8">
-          Every client receives private credentials to inspect real-time uptime, Lighthouse performance scores, maintenance logs, and submit categorized support tickets.
+    <!-- Seção 5: Prévia do Dashboard do Cliente -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10">
+      <div class="max-w-5xl mx-auto premium-card rounded-sm p-8 sm:p-12 text-center relative overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] bg-sky-500/[0.07] blur-[120px] rounded-full pointer-events-none"></div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Portal Interativo do Cliente</span>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mt-2 mb-4">
+          Visibilidade Completa da Sua Infraestrutura Digital
+        </h2>
+        <p class="text-zinc-400 max-w-2xl mx-auto mb-8">
+          Cada cliente recebe acesso individual para acompanhar status do site, pontuações do PageSpeed, histórico de manutenções e abrir chamados categorizados.
         </p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 text-left">
-          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-            <div class="text-xs text-slate-400">System Status</div>
-            <div class="text-lg font-bold text-emerald-400 mt-1 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Operational
+          <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+            <div class="text-xs text-zinc-400">Status do Site</div>
+            <div class="text-base font-semibold text-sky-300 mt-1 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span> Online
             </div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-            <div class="text-xs text-slate-400">Avg. Latency</div>
-            <div class="text-lg font-bold text-white mt-1">142 ms</div>
+          <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+            <div class="text-xs text-zinc-400">Latência Média</div>
+            <div class="text-base font-semibold text-white mt-1 font-mono">142 ms</div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-            <div class="text-xs text-slate-400">PageSpeed Score</div>
-            <div class="text-lg font-bold text-sky-400 mt-1">96 / 100</div>
+          <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+            <div class="text-xs text-zinc-400">PageSpeed</div>
+            <div class="text-base font-semibold text-sky-400 mt-1 font-mono">96 / 100</div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-            <div class="text-xs text-slate-400">Support SLA</div>
-            <div class="text-lg font-bold text-indigo-400 mt-1">&lt; 4 Hours</div>
+          <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+            <div class="text-xs text-zinc-400">Chamados & Updates</div>
+            <div class="text-base font-semibold text-zinc-200 mt-1">Centralizado</div>
           </div>
         </div>
-        <button onclick="startDemoMode()" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-lg shadow-sky-600/25 transition">
-          <i data-lucide="external-link" class="w-5 h-5"></i>
-          Explore Dashboard Demo
+        <button onclick="startDemoMode()" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium text-sm shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
+          <i data-lucide="external-link" class="w-4 h-4 text-zinc-950" stroke-width="1.5"></i>
+          Explorar Demonstração do Dashboard
         </button>
       </div>
     </section>
 
-    <!-- Section 6: Plans -->
-    <section id="plans" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900 bg-slate-900/30">
+    <!-- Seção 6: Planos -->
+    <section id="plans" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Service Tiers</span>
-          <h2 class="text-3xl font-bold text-white mt-2">Digital Care Modalities</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Modalidades de Serviço</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mt-2">
+            Planos Pereira Digital Care
+          </h2>
         </div>
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col">
-            <h3 class="text-xl font-bold text-white">Essential Care</h3>
-            <p class="text-sm text-slate-400 mt-2 mb-6">Foundational monitoring and security for institutional websites.</p>
-            <ul class="space-y-3 text-sm text-slate-300 mb-8 flex-1">
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> 24/7 Uptime & SSL Monitoring</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Monthly Technical Backups</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Client Dashboard Access</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Standard Ticket Support</li>
+          <div class="premium-card p-8 rounded-sm flex flex-col">
+            <span class="text-xs font-mono text-sky-400 mb-2">01 // ESSENCIAL</span>
+            <h3 class="text-xl font-semibold text-white">Essential Care</h3>
+            <p class="text-sm text-zinc-400 mt-2 mb-6">Monitoramento base e segurança contínua para sites institucionais.</p>
+            <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Monitoramento de Disponibilidade & SSL</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Registro Mensal de Backups</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Acesso ao Dashboard do Cliente</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Suporte Técnico por Chamados</li>
             </ul>
-            <a href="#contact" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-sm font-semibold text-white transition">Request Assessment</a>
+            <a href="#contact" class="w-full py-3 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-center text-sm font-medium text-zinc-200 border border-white/15 transition">Solicitar Avaliação</a>
           </div>
-          <div class="p-8 rounded-2xl bg-slate-900 border-2 border-sky-500 flex flex-col relative shadow-xl shadow-sky-500/10">
-            <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-sky-500 text-xs font-bold text-slate-950">Most Selected</span>
-            <h3 class="text-xl font-bold text-white">Growth & Evolution</h3>
-            <p class="text-sm text-slate-400 mt-2 mb-6">Active optimization and recurring content updates for growing brands.</p>
-            <ul class="space-y-3 text-sm text-slate-300 mb-8 flex-1">
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Everything in Essential Care</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Weekly PageSpeed & SEO Audits</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Recurring Content & Section Updates</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Priority Support Queue</li>
+
+          <div class="premium-card p-8 rounded-sm flex flex-col relative border-sky-400/40">
+            <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-sm bg-sky-950/90 border border-sky-400/30 text-[11px] uppercase tracking-widest font-semibold text-sky-300">Recomendado</span>
+            <span class="text-xs font-mono text-sky-400 mb-2">02 // CRESCIMENTO</span>
+            <h3 class="text-xl font-semibold text-white">Growth & Evolution</h3>
+            <p class="text-sm text-zinc-400 mt-2 mb-6">Otimização ativa e atualizações contínuas para marcas em expansão.</p>
+            <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Tudo do plano Essential Care</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Auditorias de PageSpeed & SEO</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Atualizações Recorrentes de Conteúdo</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Fila Prioritária de Atendimento</li>
             </ul>
-            <a href="#contact" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-center text-sm font-semibold text-white transition">Request Assessment</a>
+            <a href="#contact" class="w-full py-3 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-center text-sm font-medium shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">Solicitar Avaliação</a>
           </div>
-          <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col">
-            <h3 class="text-xl font-bold text-white">Dedicated Infrastructure</h3>
-            <p class="text-sm text-slate-400 mt-2 mb-6">Multi-site management and custom web application care.</p>
-            <ul class="space-y-3 text-sm text-slate-300 mb-8 flex-1">
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Multi-Domain Monitoring</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Custom Feature Evolution</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Automated Daily Snapshots</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400"></i> Direct Technical Consultation</li>
+
+          <div class="premium-card p-8 rounded-sm flex flex-col">
+            <span class="text-xs font-mono text-sky-400 mb-2">03 // DEDICADO</span>
+            <h3 class="text-xl font-semibold text-white">Dedicated Infrastructure</h3>
+            <p class="text-sm text-zinc-400 mt-2 mb-6">Gestão multi-site e evolução técnica para operações digitais.</p>
+            <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Monitoramento de Múltiplos Domínios</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Evolução de Funcionalidades & Seções</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Histórico Detalhado de Métricas</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i> Acompanhamento Técnico Direto</li>
             </ul>
-            <a href="#contact" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-sm font-semibold text-white transition">Request Assessment</a>
+            <a href="#contact" class="w-full py-3 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-center text-sm font-medium text-zinc-200 border border-white/15 transition">Solicitar Avaliação</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ & Contact -->
-    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10">
       <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-white text-center mb-10">Frequently Asked Questions</h2>
+        <div class="text-center mb-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Dúvidas Frequentes</span>
+          <h2 class="text-3xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mt-2">
+            Perguntas & Respostas
+          </h2>
+        </div>
         <div class="space-y-4">
-          <details class="p-5 rounded-xl bg-slate-900 border border-slate-800 group">
-            <summary class="font-semibold text-white cursor-pointer flex justify-between items-center">
-              How do I get access to the Client Dashboard?
-              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+          <details class="premium-card p-5 rounded-sm group">
+            <summary class="font-medium text-white cursor-pointer flex justify-between items-center text-sm">
+              Como recebo acesso ao Dashboard do Cliente?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Client accounts are provisioned manually upon onboarding to ensure strict access control. Once activated, you receive your private login credentials.</p>
+            <p class="text-sm text-zinc-400 mt-3">
+              As credenciais são cadastradas e liberadas manualmente após a contratação para manter controle rigoroso de acesso. Alterações de senha também são solicitadas diretamente pelo painel para validação do administrador.
+            </p>
           </details>
-          <details class="p-5 rounded-xl bg-slate-900 border border-slate-800 group">
-            <summary class="font-semibold text-white cursor-pointer flex justify-between items-center">
-              Which platforms and hosts are supported?
-              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+          <details class="premium-card p-5 rounded-sm group">
+            <summary class="font-medium text-white cursor-pointer flex justify-between items-center text-sm">
+              Quais plataformas e hospedagens são monitoradas?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">We monitor and maintain custom web applications, static sites (GitHub Pages, Vercel, Netlify), and CMS platforms.</p>
+            <p class="text-sm text-zinc-400 mt-3">
+              Projetos hospedados em GitHub Pages, Vercel, Netlify, servidores web e aplicações com URL pública podem ser monitorados quanto à disponibilidade, latência e métricas do Google PageSpeed Insights.
+            </p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- CTA & Footer -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900 bg-slate-900/50 text-center">
+    <!-- CTA & Rodapé -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10 text-center">
       <div class="max-w-2xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Keep your digital presence moving forward.</h2>
-        <p class="text-slate-400 mb-8">Start structured monitoring and maintenance for your web platforms today.</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent mb-4">
+          Mantenha sua presença digital avançando.
+        </h2>
+        <p class="text-zinc-400 mb-8">Estruture o acompanhamento técnico, a performance e o suporte dos seus projetos web.</p>
         <div class="flex flex-wrap justify-center gap-4">
-          <button onclick="openLoginModal()" class="px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold transition">
-            Start Your Digital Care
+          <button onclick="openLoginModal()" class="px-7 py-3.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium text-sm shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
+            Iniciar Digital Care
           </button>
-          <button onclick="startDemoMode()" class="px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition">
-            Test Live Demo
+          <button onclick="startDemoMode()" class="px-7 py-3.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-zinc-200 font-medium text-sm border border-white/15 transition">
+            Testar Live Demo
           </button>
         </div>
       </div>
-      <footer class="mt-16 pt-8 border-t border-slate-800/80 text-xs text-slate-500">
-        © 2026 Pereira Digital Care — Digital Maintenance & Monitoring Platform.
+      <footer class="mt-16 pt-8 border-t border-white/[0.06] text-xs text-zinc-500">
+        © 2026 Pereira Anthony Co. | Technologies — Pereira Digital Care.
       </footer>
     </section>
   </div>
@@ -317,39 +421,39 @@
   <!-- =====================================================================
        2. MODAL DE LOGIN (SEM CADASTRO PÚBLICO E SEM RECUPERAÇÃO AUTOMÁTICA)
   ====================================================================== -->
-  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-7 shadow-2xl relative">
-      <button onclick="closeLoginModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050608]/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-md premium-card rounded-sm p-7 relative">
+      <button onclick="closeLoginModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i>
       </button>
-      <div class="flex items-center gap-2.5 mb-6">
-        <div class="w-9 h-9 rounded-lg bg-sky-600 flex items-center justify-center">
-          <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-5 h-5 text-sky-300" stroke-width="1.5"></i>
         </div>
         <div>
-          <h3 class="font-bold text-white text-lg">Client Area Access</h3>
-          <p class="text-xs text-slate-400">Restricted to provisioned accounts</p>
+          <h3 class="font-semibold text-white text-base">Acesso à Área do Cliente</h3>
+          <p class="text-xs text-zinc-400">Acesso restrito a contas cadastradas</p>
         </div>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Corporate Email</label>
-          <input id="login-email" type="email" required placeholder="client@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-500 focus:outline-none" />
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">E-mail Cadastrado</label>
+          <input id="login-email" type="email" required placeholder="cliente@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Access Password</label>
-          <input id="login-senha" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-500 focus:outline-none" />
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Senha de Acesso</label>
+          <input id="login-senha" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-sm text-white focus:border-sky-400/50 focus:outline-none" />
         </div>
-        <div id="login-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 p-2.5 rounded-lg"></div>
-        <button id="login-btn" type="submit" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition">
-          Sign In to Dashboard
+        <div id="login-error" class="hidden text-xs text-rose-400 bg-rose-950/40 border border-rose-500/30 p-2.5 rounded-sm"></div>
+        <button id="login-btn" type="submit" class="w-full py-3 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium text-sm shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:opacity-95 transition">
+          Entrar no Dashboard
         </button>
       </form>
 
-      <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-        <span>Need credentials? Contact administrator.</span>
-        <button onclick="closeLoginModal(); startDemoMode();" class="text-sky-400 hover:underline font-medium">Enter Demo Mode →</button>
+      <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-zinc-400">
+        <span>Sem acesso? Solicite ao administrador.</span>
+        <button onclick="closeLoginModal(); startDemoMode();" class="text-sky-400 hover:text-sky-300 font-medium">Abrir Demo →</button>
       </div>
     </div>
   </div>
@@ -357,87 +461,89 @@
   <!-- =====================================================================
        3. DASHBOARD COMPLETO (MODO DEMO, CLIENTE REAL E PAINEL ADMIN)
   ====================================================================== -->
-  <div id="dashboard-app" class="hidden min-h-screen flex bg-slate-950">
+  <div id="dashboard-app" class="hidden min-h-screen flex bg-[#050608] relative">
+    <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
+
     <!-- Sidebar -->
-    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col fixed inset-y-0 left-0 z-40">
-      <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800">
-        <div class="flex items-center gap-2 font-bold text-white text-sm">
-          <div class="w-7 h-7 rounded-lg bg-sky-600 flex items-center justify-center">
-            <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
+    <aside class="w-64 bg-[#080a0f]/95 border-r border-white/[0.06] flex flex-col fixed inset-y-0 left-0 z-40">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-white/[0.06]">
+        <div class="flex items-center gap-2.5 font-semibold text-white text-sm">
+          <div class="w-8 h-8 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-4 h-4 text-sky-300" stroke-width="1.5"></i>
           </div>
           <span>Digital Care</span>
         </div>
-        <span id="role-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">DEMO</span>
+        <span id="role-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm bg-sky-950/40 text-sky-300 border border-sky-400/20">DEMO</span>
       </div>
 
       <nav class="flex-1 p-3 space-y-1 text-sm">
-        <button onclick="switchTab('overview')" data-tab="overview" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-sky-600/15 text-sky-400 font-medium">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+        <button onclick="switchTab('overview')" data-tab="overview" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm bg-sky-950/40 text-sky-300 border border-sky-400/20 font-medium">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" stroke-width="1.5"></i> Visão Geral
         </button>
-        <button onclick="switchTab('websites')" data-tab="websites" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white">
-          <i data-lucide="globe" class="w-4 h-4"></i> Websites
+        <button onclick="switchTab('websites')" data-tab="websites" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="globe" class="w-4 h-4" stroke-width="1.5"></i> Websites
         </button>
-        <button onclick="switchTab('maintenance')" data-tab="maintenance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white">
-          <i data-lucide="wrench" class="w-4 h-4"></i> Maintenance
+        <button onclick="switchTab('maintenance')" data-tab="maintenance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="wrench" class="w-4 h-4" stroke-width="1.5"></i> Manutenção
         </button>
-        <button onclick="switchTab('support')" data-tab="support" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white">
-          <span class="flex items-center gap-3"><i data-lucide="message-square-plus" class="w-4 h-4"></i> Support Requests</span>
+        <button onclick="switchTab('support')" data-tab="support" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="message-square-plus" class="w-4 h-4" stroke-width="1.5"></i> Pedidos & Suporte</span>
           <span id="pending-tickets-badge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white">0</span>
         </button>
-        <button onclick="switchTab('activity')" data-tab="activity" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white">
-          <i data-lucide="history" class="w-4 h-4"></i> Activity
+        <button onclick="switchTab('activity')" data-tab="activity" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="history" class="w-4 h-4" stroke-width="1.5"></i> Atividades
         </button>
-        <button onclick="switchTab('settings')" data-tab="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white">
-          <i data-lucide="user-cog" class="w-4 h-4"></i> Profile & Settings
+        <button onclick="switchTab('settings')" data-tab="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="user-cog" class="w-4 h-4" stroke-width="1.5"></i> Perfil & Conta
         </button>
       </nav>
 
-      <div class="p-4 border-t border-slate-800">
-        <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i> Exit to Public Site
+      <div class="p-4 border-t border-white/[0.06]">
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-xs font-medium text-zinc-300 border border-white/15 transition">
+          <i data-lucide="log-out" class="w-4 h-4" stroke-width="1.5"></i> Voltar ao Site
         </button>
       </div>
     </aside>
 
-    <!-- Main Content -->
-    <div class="flex-1 ml-64 flex flex-col min-h-screen">
+    <!-- Conteúdo Principal -->
+    <div class="flex-1 ml-64 flex flex-col min-h-screen relative z-10">
       <!-- Topbar com Notificações e Perfil -->
-      <header class="h-16 bg-slate-900/70 backdrop-blur border-b border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+      <header class="h-16 bg-[#080a0f]/85 backdrop-blur-xl border-b border-white/[0.06] px-6 flex items-center justify-between sticky top-0 z-30">
         <div class="flex items-center gap-3">
-          <h2 id="page-title" class="font-semibold text-white text-base">Overview</h2>
-          <span id="demo-banner" class="hidden text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg">
-            Interactive Demo Environment — Changes are simulated locally
+          <h2 id="page-title" class="font-semibold text-white text-base">Visão Geral</h2>
+          <span id="demo-banner" class="hidden text-[11px] uppercase tracking-widest bg-sky-950/40 text-sky-300 border border-sky-400/20 px-2.5 py-1 rounded-sm">
+            Ambiente de Demonstração — Dados Simulados
           </span>
         </div>
 
         <div class="flex items-center gap-4">
           <!-- Botão Exclusivo Admin: Adicionar Novo Site -->
-          <button id="btn-admin-add-site" onclick="openAddSiteModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-            <i data-lucide="plus" class="w-4 h-4"></i> Add Website
+          <button id="btn-admin-add-site" onclick="openAddSiteModal()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-xs font-medium shadow-[0_0_25px_rgba(255,255,255,0.12)] hover:opacity-95 transition">
+            <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5"></i> Adicionar Site
           </button>
 
           <!-- Sininho de Notificações com Alerta Vermelho e Som -->
           <div class="relative">
-            <button onclick="toggleNotifications()" class="relative p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
-              <i data-lucide="bell" class="w-5 h-5"></i>
+            <button onclick="toggleNotifications()" class="relative p-2 rounded-sm bg-[#07090d]/90 hover:border-sky-400/40 text-zinc-300 border border-white/[0.08] transition">
+              <i data-lucide="bell" class="w-4 h-4" stroke-width="1.5"></i>
               <span id="notif-dot" class="hidden badge-pulse absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-[10px] font-bold text-white flex items-center justify-center">0</span>
             </button>
             <!-- Dropdown Notificações -->
-            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-4 z-50">
-              <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-                <span class="text-xs font-bold text-white">Notifications</span>
-                <button onclick="markAllRead()" class="text-[11px] text-sky-400 hover:underline">Mark all read</button>
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 premium-card rounded-sm p-4 z-50">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.06]">
+                <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Notificações</span>
+                <button onclick="markAllRead()" class="text-[11px] text-sky-300 hover:underline">Marcar como lidas</button>
               </div>
               <div id="notif-list" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
             </div>
           </div>
 
           <!-- Resumo Perfil Topbar -->
-          <div onclick="switchTab('settings')" class="flex items-center gap-2.5 cursor-pointer pl-3 border-l border-slate-800">
-            <img id="topbar-avatar" src="" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-700" />
+          <div onclick="switchTab('settings')" class="flex items-center gap-2.5 cursor-pointer pl-3 border-l border-white/[0.06]">
+            <img id="topbar-avatar" src="" alt="Avatar" class="w-8 h-8 rounded-sm object-cover border border-white/15" />
             <div class="hidden sm:block text-left">
-              <div id="topbar-name" class="text-xs font-semibold text-white">User</div>
-              <div id="topbar-plan" class="text-[10px] text-sky-400">Plan</div>
+              <div id="topbar-name" class="text-xs font-semibold text-white">Usuário</div>
+              <div id="topbar-plan" class="text-[10px] font-mono text-sky-400">Plano</div>
             </div>
           </div>
         </div>
@@ -446,51 +552,50 @@
       <!-- Conteúdo Dinâmico das Abas -->
       <main class="p-6 flex-1 space-y-6">
 
-        <!-- ABA: OVERVIEW -->
+        <!-- ABA: VISÃO GERAL -->
         <section id="tab-overview" class="tab-content space-y-6">
-          <!-- KPI Cards -->
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Monitored Websites</span>
-                <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i>
+            <div class="premium-card p-5 rounded-sm">
+              <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
+                <span>Sites Monitorados</span>
+                <i data-lucide="globe" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
               </div>
-              <div id="kpi-sites-count" class="text-2xl font-bold text-white">0</div>
-              <div id="kpi-sites-status" class="text-xs text-emerald-400 mt-1">All systems online</div>
+              <div id="kpi-sites-count" class="text-2xl font-semibold text-white font-mono">0</div>
+              <div class="text-xs text-sky-300 mt-1">Telemetria ativa</div>
             </div>
-            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Avg. Performance (Mobile)</span>
-                <i data-lucide="gauge" class="w-4 h-4 text-emerald-400"></i>
+            <div class="premium-card p-5 rounded-sm">
+              <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
+                <span>Média Performance (Mobile)</span>
+                <i data-lucide="gauge" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
               </div>
-              <div id="kpi-perf-score" class="text-2xl font-bold text-white">--</div>
-              <div class="text-xs text-slate-400 mt-1">Google PageSpeed Insights</div>
+              <div id="kpi-perf-score" class="text-2xl font-semibold text-white font-mono">--</div>
+              <div class="text-xs text-zinc-400 mt-1">Google PageSpeed Insights</div>
             </div>
-            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Pending Requests</span>
-                <i data-lucide="ticket" class="w-4 h-4 text-amber-400"></i>
+            <div class="premium-card p-5 rounded-sm">
+              <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
+                <span>Pedidos Pendentes</span>
+                <i data-lucide="ticket" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
               </div>
-              <div id="kpi-pending-tickets" class="text-2xl font-bold text-white">0</div>
-              <div class="text-xs text-slate-400 mt-1">Active support queue</div>
+              <div id="kpi-pending-tickets" class="text-2xl font-semibold text-white font-mono">0</div>
+              <div class="text-xs text-zinc-400 mt-1">Acompanhamento de chamados</div>
             </div>
-            <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex items-center justify-between text-slate-400 text-xs mb-2">
-                <span>Maintenance Actions</span>
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400"></i>
+            <div class="premium-card p-5 rounded-sm">
+              <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
+                <span>Ações de Manutenção</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
               </div>
-              <div id="kpi-maintenance-count" class="text-2xl font-bold text-white">0</div>
-              <div class="text-xs text-slate-400 mt-1">Logged optimizations</div>
+              <div id="kpi-maintenance-count" class="text-2xl font-semibold text-white font-mono">0</div>
+              <div class="text-xs text-zinc-400 mt-1">Registros concluídos</div>
             </div>
           </div>
 
-          <!-- Gráficos Detalhados de Monitoramento -->
+          <!-- Gráficos Detalhados -->
           <div class="grid lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div class="lg:col-span-2 premium-card p-6 rounded-sm">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h3 class="font-semibold text-white text-sm">Server Response Latency (ms) & Performance Trend</h3>
-                  <p class="text-xs text-slate-400">Historical telemetry across monitored endpoints</p>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Histórico</span>
+                  <h3 class="font-semibold text-white text-sm mt-0.5">Latência do Servidor (ms) & Evolução de Performance</h3>
                 </div>
               </div>
               <div class="h-64">
@@ -498,9 +603,9 @@
               </div>
             </div>
 
-            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-white text-sm mb-1">Lighthouse Audit Breakdown</h3>
-              <p class="text-xs text-slate-400 mb-4">Mobile, Desktop, SEO & Accessibility</p>
+            <div class="premium-card p-6 rounded-sm">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Auditoria</span>
+              <h3 class="font-semibold text-white text-sm mt-0.5 mb-4">Métricas Lighthouse</h3>
               <div class="h-64">
                 <canvas id="scoresChart"></canvas>
               </div>
@@ -509,94 +614,91 @@
 
           <!-- Resumo Sites & Últimas Atividades -->
           <div class="grid lg:grid-cols-2 gap-6">
-            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-white text-sm mb-4">Website Health Snapshot</h3>
+            <div class="premium-card p-6 rounded-sm">
+              <h3 class="font-semibold text-white text-sm mb-4">Status dos Websites</h3>
               <div id="overview-sites-list" class="space-y-3"></div>
             </div>
-            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-              <h3 class="font-semibold text-white text-sm mb-4">Recent Maintenance & Updates</h3>
+            <div class="premium-card p-6 rounded-sm">
+              <h3 class="font-semibold text-white text-sm mb-4">Últimas Manutenções</h3>
               <div id="overview-activity-list" class="space-y-3"></div>
             </div>
           </div>
         </section>
 
-        <!-- ABA: WEBSITES (COM DETALHES TÉCNICOS E BOTÃO ADMIN DE HOSPEDAGEM) -->
+        <!-- ABA: WEBSITES -->
         <section id="tab-websites" class="tab-content hidden space-y-6">
           <div id="websites-grid" class="grid md:grid-cols-2 gap-6"></div>
         </section>
 
-        <!-- ABA: MAINTENANCE -->
+        <!-- ABA: MANUTENÇÃO -->
         <section id="tab-maintenance" class="tab-content hidden space-y-6">
-          <!-- Formulário rápido exclusivo Admin para registrar manutenção -->
-          <div id="admin-maintenance-box" class="hidden p-6 rounded-2xl bg-slate-900 border border-sky-500/30">
-            <h3 class="font-semibold text-white text-sm mb-4">Log New Maintenance Action (Admin)</h3>
+          <div id="admin-maintenance-box" class="hidden premium-card p-6 rounded-sm border-sky-400/30">
+            <h3 class="font-semibold text-white text-sm mb-4">Registrar Nova Manutenção (Administrador)</h3>
             <form onsubmit="handleAddActivity(event)" class="grid sm:grid-cols-4 gap-3">
-              <select id="act-site" required class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white"></select>
-              <select id="act-tipo" required class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white">
+              <select id="act-site" required class="px-3 py-2 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none"></select>
+              <select id="act-tipo" required class="px-3 py-2 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none">
                 <option value="Performance">Performance</option>
-                <option value="Security">Security & SSL</option>
-                <option value="Content">Content Update</option>
+                <option value="Segurança">Segurança & SSL</option>
+                <option value="Conteúdo">Atualização de Conteúdo</option>
                 <option value="Backup">Backup</option>
               </select>
-              <input id="act-desc" type="text" required placeholder="Action description..." class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white">Save Log</button>
+              <input id="act-desc" type="text" required placeholder="Descrição da ação realizada..." class="px-3 py-2 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none" />
+              <button type="submit" class="px-4 py-2 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-xs font-medium hover:opacity-95 transition">Salvar Registro</button>
             </form>
           </div>
 
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-            <h3 class="font-semibold text-white text-sm mb-4">Maintenance & Technical Updates Log</h3>
+          <div class="premium-card p-6 rounded-sm">
+            <h3 class="font-semibold text-white text-sm mb-4">Histórico de Manutenções & Atualizações</h3>
             <div id="maintenance-list" class="space-y-3"></div>
           </div>
         </section>
 
-        <!-- ABA: SUPPORT REQUESTS (CATEGORIZADO + RESPOSTA ADMIN) -->
+        <!-- ABA: PEDIDOS & SUPORTE -->
         <section id="tab-support" class="tab-content hidden space-y-6">
           <div class="grid lg:grid-cols-3 gap-6">
-            <!-- Formulário de Novo Chamado -->
-            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 h-fit">
-              <h3 class="font-semibold text-white text-base mb-1">New Support Request</h3>
-              <p class="text-xs text-slate-400 mb-4">Select a category so our team routes your request properly.</p>
+            <div class="premium-card p-6 rounded-sm h-fit">
+              <h3 class="font-semibold text-white text-base mb-1">Novo Pedido</h3>
+              <p class="text-xs text-zinc-400 mb-4">Selecione a categoria do que você precisa para direcionarmos o atendimento.</p>
               <form onsubmit="handleCreateTicket(event)" class="space-y-3.5">
                 <div>
-                  <label class="block text-xs text-slate-300 mb-1">Request Category</label>
-                  <select id="ticket-category" required class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white">
-                    <option value="Atualização no Site">Website Content / Layout Update</option>
-                    <option value="Suporte Técnico">Technical Support / Bug Fix</option>
-                    <option value="Performance & SEO">Performance & SEO Optimization</option>
-                    <option value="Ajuda com Conta">Account & Billing Assistance</option>
+                  <label class="block text-xs text-zinc-300 mb-1">Categoria do Pedido</label>
+                  <select id="ticket-category" required class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none">
+                    <option value="Atualização no Site">Atualização no Site (Textos, Seções, Imagens)</option>
+                    <option value="Suporte Técnico">Suporte Técnico no Site (Erros, Ajustes, Links)</option>
+                    <option value="Ajuda com Conta">Ajuda com Conta & Acesso</option>
+                    <option value="Performance & SEO">Performance & Melhorias</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs text-slate-300 mb-1">Subject / Title</label>
-                  <input id="ticket-title" type="text" required placeholder="e.g., Update homepage hero banner" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
+                  <label class="block text-xs text-zinc-300 mb-1">Título / Assunto</label>
+                  <input id="ticket-title" type="text" required placeholder="Ex: Atualizar banner principal da home" class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs text-slate-300 mb-1">Priority</label>
-                  <select id="ticket-priority" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white">
-                    <option value="Baixa">Low — Routine change</option>
-                    <option value="Média" selected>Medium — Standard turnaround</option>
-                    <option value="Alta">High — Urgent issue</option>
+                  <label class="block text-xs text-zinc-300 mb-1">Prioridade</label>
+                  <select id="ticket-priority" class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none">
+                    <option value="Baixa">Baixa</option>
+                    <option value="Média" selected>Média</option>
+                    <option value="Alta">Alta</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs text-slate-300 mb-1">Detailed Description</label>
-                  <textarea id="ticket-desc" rows="4" required placeholder="Describe what needs to be updated or fixed..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white"></textarea>
+                  <label class="block text-xs text-zinc-300 mb-1">Descrição Detalhada</label>
+                  <textarea id="ticket-desc" rows="4" required placeholder="Descreva exatamente o que deseja alterar ou solicitar..." class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none"></textarea>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">
-                  Submit Request
+                <button type="submit" class="w-full py-2.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-xs font-medium shadow-[0_0_25px_rgba(255,255,255,0.12)] hover:opacity-95 transition">
+                  Enviar Pedido
                 </button>
               </form>
             </div>
 
-            <!-- Lista de Chamados com Filtro -->
-            <div class="lg:col-span-2 p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div class="lg:col-span-2 premium-card p-6 rounded-sm">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <h3 class="font-semibold text-white text-base">Ticket History & Responses</h3>
-                <select id="ticket-filter" onchange="renderTickets()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                  <option value="ALL">All Statuses</option>
-                  <option value="Pendente">Pending</option>
-                  <option value="Em Andamento">In Progress</option>
-                  <option value="Concluído">Completed</option>
+                <h3 class="font-semibold text-white text-base">Pedidos Enviados & Respostas</h3>
+                <select id="ticket-filter" onchange="renderTickets()" class="px-3 py-1.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-zinc-300 focus:border-sky-400/50 focus:outline-none">
+                  <option value="ALL">Todos os Status</option>
+                  <option value="Pendente">Pendente</option>
+                  <option value="Em Andamento">Em Andamento</option>
+                  <option value="Concluído">Concluído</option>
                 </select>
               </div>
               <div id="tickets-list" class="space-y-4"></div>
@@ -604,60 +706,59 @@
           </div>
         </section>
 
-        <!-- ABA: ACTIVITY -->
+        <!-- ABA: ATIVIDADES -->
         <section id="tab-activity" class="tab-content hidden">
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-            <h3 class="font-semibold text-white text-base mb-4">Chronological Activity Feed</h3>
-            <div id="full-activity-list" class="space-y-4 border-l-2 border-slate-800 ml-3 pl-5"></div>
+          <div class="premium-card p-6 rounded-sm">
+            <h3 class="font-semibold text-white text-base mb-4">Linha do Tempo de Atividades</h3>
+            <div id="full-activity-list" class="space-y-4 border-l border-white/10 ml-3 pl-5"></div>
           </div>
         </section>
 
-        <!-- ABA: PROFILE & SETTINGS (DADOS DO PLANO + SOLICITAÇÃO DE TROCA DE SENHA) -->
+        <!-- ABA: PERFIL & CONTA -->
         <section id="tab-settings" class="tab-content hidden space-y-6">
           <div class="grid lg:grid-cols-3 gap-6">
-            <!-- Cartão de Perfil e Plano Contratado -->
-            <div class="lg:col-span-2 p-6 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-slate-800">
-                <img id="profile-avatar" src="" alt="Profile" class="w-20 h-20 rounded-2xl object-cover border-2 border-sky-500/40" />
+            <div class="lg:col-span-2 premium-card p-6 rounded-sm">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-white/[0.06]">
+                <img id="profile-avatar" src="" alt="Foto de Perfil" class="w-20 h-20 rounded-sm object-cover border border-sky-400/30" />
                 <div>
-                  <span id="profile-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400">Active Account</span>
-                  <h3 id="profile-empresa" class="text-xl font-bold text-white mt-1">Company Name</h3>
-                  <p id="profile-responsavel" class="text-sm text-slate-400">Contact Person</p>
+                  <span id="profile-status" class="px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold bg-sky-950/40 text-sky-300 border border-sky-400/20">Conta Ativa</span>
+                  <h3 id="profile-empresa" class="text-xl font-semibold text-white mt-2">Nome da Empresa</h3>
+                  <p id="profile-responsavel" class="text-sm text-zinc-400">Responsável</p>
                 </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4 pt-6 text-sm">
-                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                  <div class="text-xs text-slate-400">Registered Email</div>
-                  <div id="profile-email" class="font-medium text-white mt-1">email@domain.com</div>
+                <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+                  <div class="text-xs text-zinc-400">E-mail Cadastrado</div>
+                  <div id="profile-email" class="font-medium text-white mt-1">email@dominio.com.br</div>
                 </div>
-                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-                  <div class="text-xs text-slate-400">Contracted Digital Care Plan</div>
+                <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+                  <div class="text-xs text-zinc-400">Plano Digital Care Contratado</div>
                   <div id="profile-plano" class="font-semibold text-sky-400 mt-1">Growth & Evolution</div>
                 </div>
-                <div class="sm:col-span-2 p-4 rounded-xl bg-slate-950 border border-slate-800">
-                  <div class="text-xs text-slate-400 mb-2">Included Plan Benefits</div>
+                <div class="sm:col-span-2 p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+                  <div class="text-xs text-zinc-400 mb-2">Benefícios do Plano</div>
                   <div id="profile-beneficios" class="flex flex-wrap gap-2"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Solicitação de Alteração de Senha (Envia como chamado para o Admin alterar na planilha) -->
-            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 h-fit">
+            <!-- Solicitação de Alteração de Senha -->
+            <div class="premium-card p-6 rounded-sm h-fit">
               <div class="flex items-center gap-2 text-white font-semibold mb-2">
-                <i data-lucide="key-round" class="w-4 h-4 text-amber-400"></i>
-                <h3>Request Password Change</h3>
+                <i data-lucide="key-round" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
+                <h3>Solicitar Alteração de Senha</h3>
               </div>
-              <p class="text-xs text-slate-400 mb-4">
-                For security, password updates are verified by the administrator. Submit your desired new password below to open a priority security ticket.
+              <p class="text-xs text-zinc-400 mb-4">
+                Digite a nova senha desejada. O pedido será enviado ao painel do administrador para atualização na planilha e alteração do status do chamado.
               </p>
               <form onsubmit="handlePasswordChangeRequest(event)" class="space-y-3">
                 <div>
-                  <label class="block text-xs text-slate-300 mb-1">Desired New Password</label>
-                  <input id="new-password-input" type="text" required minlength="6" placeholder="Enter new password" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
+                  <label class="block text-xs text-zinc-300 mb-1">Nova Senha Desejada</label>
+                  <input id="new-password-input" type="text" required minlength="6" placeholder="Digite a nova senha" class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-white focus:border-sky-400/50 focus:outline-none" />
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">
-                  Send Password Request to Admin
+                <button type="submit" class="w-full py-2.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-zinc-200 text-xs font-medium border border-white/15 transition">
+                  Enviar Solicitação de Senha
                 </button>
               </form>
             </div>
@@ -670,37 +771,37 @@
   <!-- =====================================================================
        4. MODAL ADMIN: ADICIONAR NOVO SITE AO PORTAL
   ====================================================================== -->
-  <div id="add-site-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
-        <h3 class="font-bold text-white">Add New Monitored Website</h3>
-        <button onclick="closeAddSiteModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <div id="add-site-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050608]/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-lg premium-card rounded-sm p-6">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.06]">
+        <h3 class="font-semibold text-white text-sm">Adicionar Novo Site Monitorado</h3>
+        <button onclick="closeAddSiteModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i></button>
       </div>
       <form onsubmit="handleAddSite(event)" class="space-y-3.5 text-xs">
         <div>
-          <label class="block text-slate-300 mb-1">Assign to Client</label>
-          <select id="new-site-client" required class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white"></select>
+          <label class="block text-zinc-300 mb-1">Cliente Vinculado</label>
+          <select id="new-site-client" required class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-white focus:border-sky-400/50 focus:outline-none"></select>
         </div>
         <div>
-          <label class="block text-slate-300 mb-1">Project / Website Name</label>
-          <input id="new-site-name" type="text" required placeholder="e.g., Dra. Ana Matos — Law Firm" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white" />
+          <label class="block text-zinc-300 mb-1">Nome do Projeto / Site</label>
+          <input id="new-site-name" type="text" required placeholder="Ex: Dra. Ana Matos — Advocacia" class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-white focus:border-sky-400/50 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-slate-300 mb-1">Public Website URL (For Ping & PageSpeed)</label>
-          <input id="new-site-url" type="url" required placeholder="https://example.com" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white" />
+          <label class="block text-zinc-300 mb-1">URL Pública do Site (Monitoramento & PageSpeed)</label>
+          <input id="new-site-url" type="url" required placeholder="https://exemplo.com.br" class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-white focus:border-sky-400/50 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-slate-300 mb-1">Hosting / Edit Link (Admin Only)</label>
-            <input id="new-site-host-url" type="url" placeholder="https://github.com/..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white" />
+            <label class="block text-zinc-300 mb-1">Link de Edição / Hospedagem (Exclusivo Admin)</label>
+            <input id="new-site-host-url" type="url" placeholder="https://github.com/..." class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-white focus:border-sky-400/50 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-slate-300 mb-1">Platform</label>
-            <input id="new-site-platform" type="text" placeholder="GitHub Pages / Vercel" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white" />
+            <label class="block text-zinc-300 mb-1">Plataforma</label>
+            <input id="new-site-platform" type="text" placeholder="GitHub Pages / Vercel" class="w-full px-3 py-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-white focus:border-sky-400/50 focus:outline-none" />
           </div>
         </div>
-        <button id="btn-save-site" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold mt-2">
-          Register & Run First Audit
+        <button id="btn-save-site" type="submit" class="w-full py-3 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 font-medium mt-2 hover:opacity-95 transition">
+          Cadastrar e Rodar Primeira Análise
         </button>
       </form>
     </div>
@@ -710,7 +811,6 @@
        5. JAVASCRIPT: LÓGICA DE ESTADO, DEMO, API SHEETS, GRÁFICOS E SOM
   ====================================================================== -->
   <script>
-    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT APÓS IMPLANTAR:
     const API_URL = "https://script.google.com/macros/s/AKfycby-c3vMZdCVj4nwUFT6DG9_OfVs3zcPLWrKL9plZ4oY1muy_eL2Ez12zR1PRXFR1oLl9w/exec";
 
     let currentUser = null;
@@ -721,7 +821,6 @@
     let latencyChartInstance = null;
     let scoresChartInstance = null;
 
-    // Som de notificação discreto via Web Audio API (sem precisar de arquivo externo)
     function playNotificationSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -739,34 +838,33 @@
       } catch (e) {}
     }
 
-    // Dados fictícios isolados para o Modo Demo do Portfólio
     function getDemoData() {
       return {
         user: {
           id_cliente: 'DEMO-01',
-          email: 'client.demo@enterprise.com',
+          email: 'cliente.demo@empresa.com.br',
           role: 'demo',
-          empresa: 'Horizon Logistics Group',
-          responsavel: 'Lucas Mendes (Demo Visitor)',
-          foto_url: 'https://ui-avatars.com/api/?name=Horizon+Logistics&background=0284c7&color=fff',
+          empresa: 'Grupo Horizonte Logística',
+          responsavel: 'Lucas Mendes (Visitante Demo)',
+          foto_url: 'https://ui-avatars.com/api/?name=Grupo+Horizonte&background=082f49&color=7dd3fc',
           plano: 'Growth & Evolution Care',
-          beneficios: '24/7 Uptime Monitoring, Weekly PageSpeed Audits, Priority Support SLA, Automated Backups, Content Updates',
+          beneficios: 'Monitoramento Contínuo, Auditorias PageSpeed, Suporte Categorizado, Registro de Backups, Atualizações de Conteúdo',
           status_conta: 'Ativo'
         },
         websites: [
           {
-            id_site: 'SITE-101', id_cliente: 'DEMO-01', nome_site: 'Horizon Corporate Portal',
-            url_site: 'https://horizon-demo.example.com', url_admin_host: 'https://github.com', plataforma_host: 'Vercel Edge',
+            id_site: 'SITE-101', id_cliente: 'DEMO-01', nome_site: 'Portal Institucional Horizonte',
+            url_site: 'https://horizonte-demo.exemplo.com.br', url_admin_host: 'https://github.com', plataforma_host: 'Vercel',
             status: 'Online', latencia_ms: 138, uptime_pct: '99.98%', score_mobile: 94, score_desktop: 99,
-            score_seo: 98, score_acessibilidade: 96, lcp: '1.2s', cls: '0.01', ssl_validade: 'Valid (11/2027)',
-            ultimo_backup: 'Today, 03:00', ultima_checagem: '5 mins ago'
+            score_seo: 98, score_acessibilidade: 96, lcp: '1.2s', cls: '0.01', ssl_validade: 'Ativo (11/2027)',
+            ultimo_backup: 'Hoje, 03:00', ultima_checagem: 'Há 5 min'
           },
           {
-            id_site: 'SITE-102', id_cliente: 'DEMO-01', nome_site: 'Horizon Client Tracking App',
-            url_site: 'https://track.horizon-demo.example.com', url_admin_host: 'https://github.com', plataforma_host: 'GitHub Pages',
+            id_site: 'SITE-102', id_cliente: 'DEMO-01', nome_site: 'Central de Rastreio Horizonte',
+            url_site: 'https://rastreio.horizonte-demo.exemplo.com.br', url_admin_host: 'https://github.com', plataforma_host: 'GitHub Pages',
             status: 'Online', latencia_ms: 164, uptime_pct: '99.95%', score_mobile: 89, score_desktop: 96,
-            score_seo: 92, score_acessibilidade: 94, lcp: '1.6s', cls: '0.02', ssl_validade: 'Valid (09/2027)',
-            ultimo_backup: 'Today, 03:00', ultima_checagem: '5 mins ago'
+            score_seo: 92, score_acessibilidade: 94, lcp: '1.6s', cls: '0.02', ssl_validade: 'Ativo (09/2027)',
+            ultimo_backup: 'Hoje, 03:00', ultima_checagem: 'Há 5 min'
           }
         ],
         historico: [
@@ -779,35 +877,33 @@
         ],
         chamados: [
           {
-            id_chamado: 'CH-4821', id_cliente: 'DEMO-01', empresa: 'Horizon Logistics Group', data_abertura: '05/12/2026 14:20',
-            categoria: 'Atualização no Site', titulo: 'Add Q4 Sustainability Report PDF to Footer',
-            descricao: 'Please upload the new Q4 report link in the institutional footer.', prioridade: 'Média',
-            status: 'Concluído', resposta_admin: 'Document uploaded and footer link verified on desktop and mobile.'
+            id_chamado: 'CH-4821', id_cliente: 'DEMO-01', empresa: 'Grupo Horizonte Logística', data_abertura: '05/12/2026 14:20',
+            categoria: 'Atualização no Site', titulo: 'Adicionar relatório anual no rodapé',
+            descricao: 'Publicar o PDF do relatório institucional no rodapé do site.', prioridade: 'Média',
+            status: 'Concluído', resposta_admin: 'Documento publicado e link validado no desktop e mobile.'
           },
           {
-            id_chamado: 'CH-4835', id_cliente: 'DEMO-01', empresa: 'Horizon Logistics Group', data_abertura: '07/12/2026 09:15',
-            categoria: 'Performance & SEO', titulo: 'Optimize hero background WebP compression',
-            descricao: 'Ensure mobile LCP stays under 1.3s after new campaign banner.', prioridade: 'Baixa',
-            status: 'Em Andamento', resposta_admin: 'Compressing assets and testing Lighthouse mobile score.'
+            id_chamado: 'CH-4835', id_cliente: 'DEMO-01', empresa: 'Grupo Horizonte Logística', data_abertura: '07/12/2026 09:15',
+            categoria: 'Performance & SEO', titulo: 'Otimizar imagem da seção principal',
+            descricao: 'Manter o tempo de carregamento mobile otimizado após troca de banner.', prioridade: 'Baixa',
+            status: 'Em Andamento', resposta_admin: 'Ajustando compressão de imagens e validando pontuação PageSpeed.'
           }
         ],
         atividades: [
-          { id_atividade: 'ACT-901', data: '07/12/2026 03:00', tipo: 'Backup', descricao_acao: 'Automated full snapshot backup verified (Horizon Corporate Portal).' },
-          { id_atividade: 'ACT-902', data: '06/12/2026 18:10', tipo: 'Performance', descricao_acao: 'Cache headers tuned — Mobile PageSpeed improved from 90 to 94.' },
-          { id_atividade: 'ACT-903', data: '04/12/2026 11:30', tipo: 'Security', descricao_acao: 'SSL/TLS certificate chain & HTTP security headers validated.' }
+          { id_atividade: 'ACT-901', data: '07/12/2026 03:00', tipo: 'Backup', descricao_acao: 'Snapshot de segurança registrado (Portal Institucional Horizonte).' },
+          { id_atividade: 'ACT-902', data: '06/12/2026 18:10', tipo: 'Performance', descricao_acao: 'Ajuste de cache — pontuação mobile elevada de 90 para 94.' },
+          { id_atividade: 'ACT-903', data: '04/12/2026 11:30', tipo: 'Segurança', descricao_acao: 'Verificação de certificado SSL/TLS e cabeçalhos HTTP concluída.' }
         ],
         notificacoes: [
-          { id_notif: 'N1', mensagem: 'Ticket #CH-4821 marked as Completed by Administrator.', data: '05/12 16:00', lida: 'NAO' },
-          { id_notif: 'N2', mensagem: 'Weekly PageSpeed audit completed: 94/100 Mobile.', data: '06/12 08:00', lida: 'SIM' }
+          { id_notif: 'N1', mensagem: 'Pedido #CH-4821 marcado como Concluído pelo administrador.', data: '05/12 16:00', lida: 'NAO' },
+          { id_notif: 'N2', mensagem: 'Auditoria PageSpeed concluída: 94/100 no Mobile.', data: '06/12 08:00', lida: 'SIM' }
         ],
         clientes: []
       };
     }
 
-    // Inicialização de Ícones
     lucide.createIcons();
 
-    // Se abrir com ?demo=true na URL, entra direto no Modo Demo (perfeito para o botão Live Demo do Portfólio)
     window.addEventListener('DOMContentLoaded', () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('demo') === 'true') {
@@ -824,7 +920,6 @@
       document.getElementById('login-modal').classList.remove('flex');
     }
 
-    // Inicia Modo Demo (Portfólio)
     function startDemoMode() {
       isDemo = true;
       const demo = getDemoData();
@@ -833,7 +928,6 @@
       enterDashboard();
     }
 
-    // Login Real via Google Sheets API
     async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById('login-email').value;
@@ -842,13 +936,13 @@
       const btn = document.getElementById('login-btn');
 
       if (!API_URL) {
-        errBox.textContent = 'API_URL not configured yet. Use "Enter Demo Mode" to preview the dashboard.';
+        errBox.textContent = 'URL da API não configurada. Utilize o Modo Demo para visualizar o painel.';
         errBox.classList.remove('hidden');
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = 'Authenticating...';
+      btn.textContent = 'Autenticando...';
       errBox.classList.add('hidden');
 
       try {
@@ -863,18 +957,17 @@
           closeLoginModal();
           await syncRealData();
           enterDashboard();
-          // Inicia polling a cada 30 segundos para notificações em tempo real
           pollingInterval = setInterval(syncRealData, 30000);
         } else {
-          errBox.textContent = data.message || 'Invalid credentials.';
+          errBox.textContent = data.message || 'Credenciais inválidas.';
           errBox.classList.remove('hidden');
         }
       } catch (err) {
-        errBox.textContent = 'Connection error with Google Apps Script API.';
+        errBox.textContent = 'Erro de conexão com a API do Google Apps Script.';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Sign In to Dashboard';
+        btn.textContent = 'Entrar no Dashboard';
       }
     }
 
@@ -897,7 +990,7 @@
 
       const isAdmin = currentUser.role === 'admin';
       const badge = document.getElementById('role-badge');
-      badge.textContent = isDemo ? 'DEMO' : (isAdmin ? 'ADMIN' : 'CLIENT');
+      badge.textContent = isDemo ? 'DEMO' : (isAdmin ? 'ADMIN' : 'CLIENTE');
 
       document.getElementById('demo-banner').classList.toggle('hidden', !isDemo);
       document.getElementById('btn-admin-add-site').classList.toggle('hidden', !isAdmin);
@@ -920,18 +1013,22 @@
       document.getElementById('tab-' + tabName).classList.remove('hidden');
 
       document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.remove('bg-sky-600/15', 'text-sky-400', 'font-medium');
-        btn.classList.add('text-slate-400');
+        btn.classList.remove('bg-sky-950/40', 'text-sky-300', 'border-sky-400/20', 'font-medium');
+        btn.classList.add('text-zinc-400', 'border-transparent');
       });
       const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
       if (activeBtn) {
-        activeBtn.classList.add('bg-sky-600/15', 'text-sky-400', 'font-medium');
-        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-sky-950/40', 'text-sky-300', 'border-sky-400/20', 'font-medium');
+        activeBtn.classList.remove('text-zinc-400', 'border-transparent');
       }
 
       const titles = {
-        overview: 'Overview', websites: 'Monitored Websites', maintenance: 'Maintenance Log',
-        support: 'Support Requests', activity: 'Activity Feed', settings: 'Profile & Settings'
+        overview: 'Visão Geral',
+        websites: 'Websites Monitorados',
+        maintenance: 'Manutenção',
+        support: 'Pedidos & Suporte',
+        activity: 'Atividades',
+        settings: 'Perfil & Conta'
       };
       document.getElementById('page-title').textContent = titles[tabName] || 'Dashboard';
     }
@@ -948,21 +1045,21 @@
     }
 
     function renderProfile() {
-      const avatar = currentUser.foto_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.empresa)}&background=0284c7&color=fff`;
+      const avatar = currentUser.foto_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.empresa)}&background=082f49&color=7dd3fc`;
       document.getElementById('topbar-avatar').src = avatar;
       document.getElementById('topbar-name').textContent = currentUser.responsavel;
       document.getElementById('topbar-plan').textContent = currentUser.plano;
 
       document.getElementById('profile-avatar').src = avatar;
       document.getElementById('profile-empresa').textContent = currentUser.empresa;
-      document.getElementById('profile-responsavel').textContent = 'Responsible: ' + currentUser.responsavel;
+      document.getElementById('profile-responsavel').textContent = 'Responsável: ' + currentUser.responsavel;
       document.getElementById('profile-email').textContent = currentUser.email;
       document.getElementById('profile-plano').textContent = currentUser.plano;
 
       const benefitsContainer = document.getElementById('profile-beneficios');
       const list = String(currentUser.beneficios || '').split(',').filter(Boolean);
       benefitsContainer.innerHTML = list.map(b =>
-        `<span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-500/20 text-xs text-sky-300">${b.trim()}</span>`
+        `<span class="px-3 py-1 rounded-sm bg-sky-950/40 border border-sky-400/20 text-[11px] uppercase tracking-widest text-sky-300">${b.trim()}</span>`
       ).join('');
     }
 
@@ -981,13 +1078,13 @@
 
       const listEl = document.getElementById('notif-list');
       if (appState.notificacoes.length === 0) {
-        listEl.innerHTML = '<div class="text-slate-500 py-3 text-center">No notifications yet.</div>';
+        listEl.innerHTML = '<div class="text-zinc-500 py-3 text-center">Nenhuma notificação no momento.</div>';
         return;
       }
       listEl.innerHTML = appState.notificacoes.map(n => `
-        <div class="p-2.5 rounded-xl ${n.lida === 'NAO' ? 'bg-sky-950/50 border border-sky-800/60' : 'bg-slate-950/60'}">
-          <p class="text-slate-200">${n.mensagem}</p>
-          <span class="text-[10px] text-slate-500">${n.data}</span>
+        <div class="p-2.5 rounded-sm ${n.lida === 'NAO' ? 'bg-sky-950/40 border border-sky-400/20' : 'bg-[#07090d]/90 border border-white/[0.06]'}">
+          <p class="text-zinc-200">${n.mensagem}</p>
+          <span class="text-[10px] font-mono text-zinc-500">${n.data}</span>
         </div>
       `).join('');
     }
@@ -1033,16 +1130,16 @@
         data: {
           labels,
           datasets: [
-            { label: 'Latency (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)', tension: 0.35, fill: true },
-            { label: 'Mobile Score', data: mobScores, borderColor: '#34d399', tension: 0.35 }
+            { label: 'Latência (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.35, fill: true },
+            { label: 'Score Mobile', data: mobScores, borderColor: '#7dd3fc', tension: 0.35 }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#94a3b8', font: { size: 11 } } } },
+          plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
           scales: {
-            x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
-            y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+            x: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            y: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
           }
         }
       });
@@ -1053,20 +1150,20 @@
       scoresChartInstance = new Chart(ctx2, {
         type: 'bar',
         data: {
-          labels: ['Mobile', 'Desktop', 'SEO', 'A11y'],
+          labels: ['Mobile', 'Desktop', 'SEO', 'Acessib.'],
           datasets: [{
-            label: 'Lighthouse Score',
+            label: 'Pontuação',
             data: [site.score_mobile, site.score_desktop, site.score_seo, site.score_acessibilidade],
-            backgroundColor: ['#0284c7', '#6366f1', '#10b981', '#f59e0b'],
-            borderRadius: 6
+            backgroundColor: ['#38bdf8', '#7dd3fc', '#0284c7', '#94a3b8'],
+            borderRadius: 2
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { max: 100, ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+            x: { ticks: { color: '#a1a1aa' }, grid: { display: false } },
+            y: { max: 100, ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
           }
         }
       });
@@ -1077,62 +1174,60 @@
       const sites = appState.websites;
 
       document.getElementById('overview-sites-list').innerHTML = sites.map(s => `
-        <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+        <div class="flex items-center justify-between p-3.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
           <div>
             <div class="font-medium text-sm text-white">${s.nome_site}</div>
-            <div class="text-xs text-slate-400">${s.url_site} • ${s.latencia_ms}ms</div>
+            <div class="text-xs text-zinc-400 font-mono">${s.url_site} • ${s.latencia_ms}ms</div>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.status === 'Online' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+          <span class="px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold ${s.status === 'Online' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' : 'bg-rose-950/40 text-rose-400 border border-rose-500/30'}">
             ${s.status}
           </span>
         </div>
       `).join('');
 
       document.getElementById('websites-grid').innerHTML = sites.map(s => `
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+        <div class="premium-card p-6 rounded-sm space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <h3 class="font-bold text-white text-base">${s.nome_site}</h3>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.status === 'Online' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${s.status}</span>
+                <h3 class="font-semibold text-white text-base">${s.nome_site}</h3>
+                <span class="px-2 py-0.5 rounded-sm text-[10px] uppercase tracking-widest font-semibold ${s.status === 'Online' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' : 'bg-rose-950/40 text-rose-400 border border-rose-500/30'}">${s.status}</span>
               </div>
-              <a href="${s.url_site}" target="_blank" class="text-xs text-sky-400 hover:underline">${s.url_site} ↗</a>
+              <a href="${s.url_site}" target="_blank" class="text-xs text-sky-400 hover:text-sky-300 font-mono">${s.url_site} ↗</a>
             </div>
-            <!-- BOTÃO EXCLUSIVO DO ADMIN PARA EDITAR SITE NA HOSPEDAGEM -->
             ${isAdmin && s.url_admin_host ? `
-              <a href="${s.url_admin_host}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
-                <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Edit Site (${s.plataforma_host || 'Host'}) ↗
+              <a href="${s.url_admin_host}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-sky-300 border border-white/15 text-xs font-medium transition">
+                <i data-lucide="code-2" class="w-3.5 h-3.5" stroke-width="1.5"></i> Editar Site (${s.plataforma_host || 'Host'}) ↗
               </a>
             ` : ''}
           </div>
 
           <div class="grid grid-cols-4 gap-2 text-center">
-            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-              <div class="text-[10px] text-slate-400">Mobile</div>
-              <div class="text-sm font-bold text-emerald-400">${s.score_mobile}</div>
+            <div class="p-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+              <div class="text-[10px] text-zinc-400">Mobile</div>
+              <div class="text-sm font-semibold text-sky-300 font-mono">${s.score_mobile}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-              <div class="text-[10px] text-slate-400">Desktop</div>
-              <div class="text-sm font-bold text-sky-400">${s.score_desktop}</div>
+            <div class="p-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+              <div class="text-[10px] text-zinc-400">Desktop</div>
+              <div class="text-sm font-semibold text-sky-400 font-mono">${s.score_desktop}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-              <div class="text-[10px] text-slate-400">SEO</div>
-              <div class="text-sm font-bold text-indigo-400">${s.score_seo}</div>
+            <div class="p-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+              <div class="text-[10px] text-zinc-400">SEO</div>
+              <div class="text-sm font-semibold text-zinc-200 font-mono">${s.score_seo}</div>
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-              <div class="text-[10px] text-slate-400">Latency</div>
-              <div class="text-sm font-bold text-white">${s.latencia_ms}ms</div>
+            <div class="p-2.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+              <div class="text-[10px] text-zinc-400">Latência</div>
+              <div class="text-sm font-semibold text-white font-mono">${s.latencia_ms}ms</div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
-            <span>LCP: <strong class="text-slate-200">${s.lcp}</strong> • CLS: <strong class="text-slate-200">${s.cls}</strong></span>
-            <span>SSL: <strong class="text-emerald-400">${s.ssl_validade}</strong></span>
+          <div class="flex flex-wrap items-center justify-between text-xs text-zinc-400 pt-2 border-t border-white/[0.06] font-mono">
+            <span>LCP: <strong class="text-zinc-200">${s.lcp}</strong> • CLS: <strong class="text-zinc-200">${s.cls}</strong></span>
+            <span>SSL: <strong class="text-sky-300">${s.ssl_validade}</strong></span>
           </div>
         </div>
       `).join('');
 
-      // Popula select de sites para Admin
       const actSiteSelect = document.getElementById('act-site');
       if (actSiteSelect) {
         actSiteSelect.innerHTML = sites.map(s => `<option value="${s.id_site}|${s.id_cliente}">${s.nome_site}</option>`).join('');
@@ -1142,27 +1237,27 @@
     function renderMaintenance() {
       const list = appState.atividades;
       const html = list.map(a => `
-        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-start justify-between gap-4">
+        <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] flex items-start justify-between gap-4">
           <div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-500/15 text-sky-400">${a.tipo}</span>
-            <p class="text-sm text-slate-200 mt-1.5">${a.descricao_acao}</p>
+            <span class="px-2 py-0.5 rounded-sm text-[10px] uppercase tracking-widest font-semibold bg-sky-950/40 text-sky-300 border border-sky-400/20">${a.tipo}</span>
+            <p class="text-sm text-zinc-200 mt-1.5">${a.descricao_acao}</p>
           </div>
-          <span class="text-xs text-slate-500 whitespace-nowrap">${a.data}</span>
+          <span class="text-xs font-mono text-zinc-500 whitespace-nowrap">${a.data}</span>
         </div>
       `).join('');
 
-      document.getElementById('maintenance-list').innerHTML = html || '<p class="text-xs text-slate-500">No records found.</p>';
+      document.getElementById('maintenance-list').innerHTML = html || '<p class="text-xs text-zinc-500">Nenhum registro encontrado.</p>';
       document.getElementById('overview-activity-list').innerHTML = list.slice(0, 3).map(a => `
-        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
-          <div class="flex justify-between text-sky-400 font-semibold mb-1"><span>${a.tipo}</span><span class="text-slate-500 font-normal">${a.data}</span></div>
-          <p class="text-slate-300">${a.descricao_acao}</p>
+        <div class="p-3 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs">
+          <div class="flex justify-between text-sky-400 font-semibold mb-1"><span>${a.tipo}</span><span class="text-zinc-500 font-mono font-normal">${a.data}</span></div>
+          <p class="text-zinc-300">${a.descricao_acao}</p>
         </div>
       `).join('');
       document.getElementById('full-activity-list').innerHTML = list.map(a => `
         <div class="relative">
-          <span class="w-2.5 h-2.5 rounded-full bg-sky-500 absolute -left-[26px] top-1.5"></span>
-          <div class="text-xs text-slate-500">${a.data} • ${a.tipo}</div>
-          <div class="text-sm text-slate-200 mt-0.5">${a.descricao_acao}</div>
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 absolute -left-[25px] top-1.5"></span>
+          <div class="text-xs font-mono text-zinc-500">${a.data} • ${a.tipo}</div>
+          <div class="text-sm text-zinc-200 mt-0.5">${a.descricao_acao}</div>
         </div>
       `).join('');
     }
@@ -1173,42 +1268,41 @@
       const filtered = appState.chamados.filter(c => filter === 'ALL' || c.status === filter);
 
       document.getElementById('tickets-list').innerHTML = filtered.map(c => `
-        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+        <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-mono text-slate-500">#${c.id_chamado}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-sky-400 font-medium">${c.categoria}</span>
-              ${isAdmin ? `<span class="text-xs font-semibold text-amber-400">(${c.empresa})</span>` : ''}
+              <span class="text-xs font-mono text-zinc-500">#${c.id_chamado}</span>
+              <span class="px-2 py-0.5 rounded-sm bg-sky-950/40 border border-sky-400/20 text-[11px] text-sky-300 font-medium">${c.categoria}</span>
+              ${isAdmin ? `<span class="text-xs font-semibold text-sky-400">(${c.empresa})</span>` : ''}
             </div>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-              c.status === 'Concluído' ? 'bg-emerald-500/15 text-emerald-400' :
-              c.status === 'Em Andamento' ? 'bg-sky-500/15 text-sky-400' : 'bg-amber-500/15 text-amber-400'
+            <span class="px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold ${
+              c.status === 'Concluído' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' :
+              c.status === 'Em Andamento' ? 'bg-white/[0.05] text-zinc-200 border border-white/15' : 'bg-zinc-900 text-zinc-400 border border-white/10'
             }">${c.status}</span>
           </div>
           <h4 class="font-semibold text-sm text-white">${c.titulo}</h4>
-          <p class="text-xs text-slate-400">${c.descricao}</p>
+          <p class="text-xs text-zinc-400">${c.descricao}</p>
           ${c.resposta_admin ? `
-            <div class="p-3 rounded-lg bg-slate-900 border-l-2 border-emerald-500 text-xs text-slate-300">
-              <strong class="text-emerald-400 block mb-0.5">Administrator Response:</strong>
+            <div class="p-3 rounded-sm bg-[#080a0f] border-l-2 border-sky-400 text-xs text-zinc-300">
+              <strong class="text-sky-300 block mb-0.5">Resposta do Administrador:</strong>
               ${c.resposta_admin}
             </div>
           ` : ''}
           ${isAdmin ? `
-            <div class="pt-2 border-t border-slate-800 flex gap-2">
-              <input id="resp-${c.id_chamado}" type="text" placeholder="Write response..." value="${c.resposta_admin || ''}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
-              <select id="stat-${c.id_chamado}" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+            <div class="pt-2 border-t border-white/[0.06] flex gap-2">
+              <input id="resp-${c.id_chamado}" type="text" placeholder="Escrever resposta..." value="${c.resposta_admin || ''}" class="flex-1 px-2.5 py-1.5 rounded-sm bg-[#080a0f] border border-white/10 text-xs text-white focus:border-sky-400/50 focus:outline-none" />
+              <select id="stat-${c.id_chamado}" class="px-2 py-1.5 rounded-sm bg-[#080a0f] border border-white/10 text-xs text-white focus:border-sky-400/50 focus:outline-none">
                 <option value="Pendente" ${c.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
                 <option value="Em Andamento" ${c.status === 'Em Andamento' ? 'selected' : ''}>Em Andamento</option>
                 <option value="Concluído" ${c.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
               </select>
-              <button onclick="handleAdminReply('${c.id_chamado}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">Update</button>
+              <button onclick="handleAdminReply('${c.id_chamado}')" class="px-3 py-1.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-xs font-medium hover:opacity-95 transition">Atualizar</button>
             </div>
           ` : ''}
         </div>
-      `).join('') || '<p class="text-xs text-slate-500">No tickets match this filter.</p>';
+      `).join('') || '<p class="text-xs text-zinc-500">Nenhum pedido encontrado para este filtro.</p>';
     }
 
-    // Criar Novo Chamado
     async function handleCreateTicket(e) {
       e.preventDefault();
       const payload = {
@@ -1222,8 +1316,8 @@
       };
 
       if (isDemo) {
-        appState.chamados.unshift({ ...payload, id_chamado: 'CH-' + Math.floor(1000 + Math.random() * 9000), data_abertura: 'Just now', status: 'Pendente', resposta_admin: '' });
-        appState.notificacoes.unshift({ mensagem: `Demo ticket "${payload.titulo}" submitted.`, data: 'Now', lida: 'NAO' });
+        appState.chamados.unshift({ ...payload, id_chamado: 'CH-' + Math.floor(1000 + Math.random() * 9000), data_abertura: 'Agora', status: 'Pendente', resposta_admin: '' });
+        appState.notificacoes.unshift({ mensagem: `Pedido de demonstração "${payload.titulo}" enviado.`, data: 'Agora', lida: 'NAO' });
         e.target.reset();
         renderAllDashboard();
         return;
@@ -1234,7 +1328,6 @@
       await syncRealData();
     }
 
-    // Solicitar Alteração de Senha (Abre chamado especial para o Admin)
     async function handlePasswordChangeRequest(e) {
       e.preventDefault();
       const novaSenha = document.getElementById('new-password-input').value;
@@ -1243,24 +1336,23 @@
         id_cliente: currentUser.id_cliente,
         empresa: currentUser.empresa,
         categoria: 'Alteração de Senha',
-        titulo: 'Client Password Change Request',
+        titulo: 'Solicitação de Alteração de Senha',
         prioridade: 'Alta',
-        descricao: `Requested new password: ${novaSenha}`
+        descricao: `Nova senha desejada: ${novaSenha}`
       };
 
       if (isDemo) {
-        alert('In Demo Mode: Password change request simulated! In production, this notifies the Admin to update your credentials.');
+        alert('No Modo Demo: solicitação de troca de senha simulada. Na versão conectada à planilha, isso notifica o administrador para atualizar a senha.');
         e.target.reset();
         return;
       }
 
       await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
       e.target.reset();
-      alert('Request sent! The administrator will update your password shortly.');
+      alert('Solicitação enviada! O administrador atualizará sua senha na planilha em breve.');
       await syncRealData();
     }
 
-    // Resposta do Admin no Chamado
     async function handleAdminReply(idChamado) {
       const resposta_admin = document.getElementById('resp-' + idChamado).value;
       const status = document.getElementById('stat-' + idChamado).value;
@@ -1271,7 +1363,6 @@
       await syncRealData();
     }
 
-    // Registrar Manutenção (Admin)
     async function handleAddActivity(e) {
       e.preventDefault();
       const [id_site, id_cliente] = document.getElementById('act-site').value.split('|');
@@ -1286,7 +1377,6 @@
       await syncRealData();
     }
 
-    // Modal Admin: Adicionar Novo Site
     function openAddSiteModal() {
       const select = document.getElementById('new-site-client');
       select.innerHTML = appState.clientes.map(c => `<option value="${c.id_cliente}">${c.empresa} (${c.responsavel})</option>`).join('');
@@ -1302,7 +1392,7 @@
       e.preventDefault();
       const btn = document.getElementById('btn-save-site');
       btn.disabled = true;
-      btn.textContent = 'Running PageSpeed & Ping Audit...';
+      btn.textContent = 'Executando Análise PageSpeed & Ping...';
 
       const payload = {
         action: 'adicionarSite',
@@ -1315,7 +1405,7 @@
 
       await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
       btn.disabled = false;
-      btn.textContent = 'Register & Run First Audit';
+      btn.textContent = 'Cadastrar e Rodar Primeira Análise';
       closeAddSiteModal();
       await syncRealData();
     }
