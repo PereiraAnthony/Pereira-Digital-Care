@@ -573,7 +573,7 @@
         </div>
       </div>
     </footer>
-
+   </div>
   <!-- =====================================================================
        2. MODAL DE LOGIN (SEM CADASTRO PÚBLICO E SEM RECUPERAÇÃO AUTOMÁTICA)
   ====================================================================== -->
@@ -1163,30 +1163,49 @@
       }
     }
 
-    function enterDashboard() {
-      document.getElementById('public-site').classList.add('hidden');
-      document.getElementById('dashboard-app').classList.remove('hidden');
+   function enterDashboard() {
+      const publicSite = document.getElementById('public-site');
+      const dashApp = document.getElementById('dashboard-app');
 
-      const isAdmin = currentUser.role === 'admin';
+      if (publicSite) publicSite.classList.add('hidden');
+      if (dashApp) {
+        dashApp.classList.remove('hidden');
+        dashApp.style.display = 'flex';
+      }
+
+      const isAdmin = currentUser?.role === 'admin';
       const badge = document.getElementById('role-badge');
-      badge.textContent = isDemo ? 'DEMO' : (isAdmin ? 'ADMIN' : 'CLIENTE');
+      if (badge) {
+        badge.textContent = isDemo ? 'DEMO' : (isAdmin ? 'ADMIN' : 'CLIENTE');
+      }
 
-      document.getElementById('demo-banner').classList.toggle('hidden', !isDemo);
-      document.getElementById('btn-admin-add-site').classList.toggle('hidden', !isAdmin);
-      document.getElementById('btn-admin-add-site').classList.toggle('inline-flex', isAdmin);
-      document.getElementById('admin-maintenance-box').classList.toggle('hidden', !isAdmin);
+      const demoBanner = document.getElementById('demo-banner');
+      if (demoBanner) demoBanner.classList.toggle('hidden', !isDemo);
+
+      const addSiteBtn = document.getElementById('btn-admin-add-site');
+      if (addSiteBtn) {
+        addSiteBtn.classList.toggle('hidden', !isAdmin);
+        addSiteBtn.classList.toggle('inline-flex', isAdmin);
+      }
+
+      const adminMaintBox = document.getElementById('admin-maintenance-box');
+      if (adminMaintBox) adminMaintBox.classList.toggle('hidden', !isAdmin);
 
       renderAllDashboard();
     }
 
-    function logout() {
+   function logout() {
       clearInterval(pollingInterval);
       currentUser = null;
       isDemo = false;
-      document.getElementById('dashboard-app').classList.add('hidden');
-      document.getElementById('public-site').classList.remove('hidden');
+      const dashApp = document.getElementById('dashboard-app');
+      const publicSite = document.getElementById('public-site');
+      if (dashApp) {
+        dashApp.classList.add('hidden');
+        dashApp.style.display = 'none';
+      }
+      if (publicSite) publicSite.classList.remove('hidden');
     }
-
     function switchTab(tabName) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + tabName).classList.remove('hidden');
@@ -1296,56 +1315,66 @@
       badge.classList.toggle('hidden', pending === 0);
     }
 
-    function renderCharts() {
-      const hist = appState.historico.slice(-10);
-      const labels = hist.map(h => h.data);
-      const latencies = hist.map(h => h.latencia_ms);
-      const mobScores = hist.map(h => h.score_mobile);
+   function renderCharts() {
+      try {
+        const hist = (appState.historico || []).slice(-10);
+        const labels = hist.map(h => h.data);
+        const latencies = hist.map(h => h.latencia_ms);
+        const mobScores = hist.map(h => h.score_mobile);
 
-      const ctx1 = document.getElementById('latencyChart').getContext('2d');
-      if (latencyChartInstance) latencyChartInstance.destroy();
-      latencyChartInstance = new Chart(ctx1, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            { label: 'Latência (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.35, fill: true },
-            { label: 'Score Mobile', data: mobScores, borderColor: '#7dd3fc', tension: 0.35 }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
-          scales: {
-            x: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-            y: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
-          }
+        const canvas1 = document.getElementById('latencyChart');
+        if (canvas1 && typeof Chart !== 'undefined') {
+          const ctx1 = canvas1.getContext('2d');
+          if (latencyChartInstance) latencyChartInstance.destroy();
+          latencyChartInstance = new Chart(ctx1, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [
+                { label: 'Latência (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.35, fill: true },
+                { label: 'Score Mobile', data: mobScores, borderColor: '#7dd3fc', tension: 0.35 }
+              ]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
+              scales: {
+                x: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+              }
+            }
+          });
         }
-      });
 
-      const site = appState.websites[0] || { score_mobile: 0, score_desktop: 0, score_seo: 0, score_acessibilidade: 0 };
-      const ctx2 = document.getElementById('scoresChart').getContext('2d');
-      if (scoresChartInstance) scoresChartInstance.destroy();
-      scoresChartInstance = new Chart(ctx2, {
-        type: 'bar',
-        data: {
-          labels: ['Mobile', 'Desktop', 'SEO', 'Acessib.'],
-          datasets: [{
-            label: 'Pontuação',
-            data: [site.score_mobile, site.score_desktop, site.score_seo, site.score_acessibilidade],
-            backgroundColor: ['#38bdf8', '#7dd3fc', '#0284c7', '#94a3b8'],
-            borderRadius: 2
-          }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: '#a1a1aa' }, grid: { display: false } },
-            y: { max: 100, ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
-          }
+        const site = (appState.websites && appState.websites[0]) || { score_mobile: 0, score_desktop: 0, score_seo: 0, score_acessibilidade: 0 };
+        const canvas2 = document.getElementById('scoresChart');
+        if (canvas2 && typeof Chart !== 'undefined') {
+          const ctx2 = canvas2.getContext('2d');
+          if (scoresChartInstance) scoresChartInstance.destroy();
+          scoresChartInstance = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+              labels: ['Mobile', 'Desktop', 'SEO', 'Acessib.'],
+              datasets: [{
+                label: 'Pontuação',
+                data: [site.score_mobile, site.score_desktop, site.score_seo, site.score_acessibilidade],
+                backgroundColor: ['#38bdf8', '#7dd3fc', '#0284c7', '#94a3b8'],
+                borderRadius: 2
+              }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#a1a1aa' }, grid: { display: false } },
+                y: { max: 100, ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+              }
+            }
+          });
         }
-      });
+      } catch (err) {
+        console.warn('Erro ao renderizar gráficos:', err);
+      }
     }
 
     function renderWebsites() {
