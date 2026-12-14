@@ -1259,10 +1259,10 @@
         badge.textContent = isDemo ? 'DEMO' : (isAdmin ? 'ADMIN' : 'CLIENTE');
       }
 
-      const demoBanner = document.getElementById('demo-banner');
+     const demoBanner = document.getElementById('demo-banner');
       if (demoBanner) {
         demoBanner.classList.toggle('hidden', !isDemo);
-        if (isDemo) demoBanner.classList.add('md:inline-flex');
+        demoBanner.classList.toggle('inline-flex', isDemo);
       }
 
       const addSiteBtn = document.getElementById('btn-admin-add-site');
