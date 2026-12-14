@@ -27,6 +27,7 @@
       background-image:
         radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 78, 122, 0.22), transparent),
         radial-gradient(ellipse 60% 40% at 100% 30%, rgba(30, 41, 59, 0.18), transparent);
+      overflow-x: hidden;
     }
 
     ::selection {
@@ -43,18 +44,17 @@
     }
 
     .premium-card {
-      background: linear-gradient(180deg, rgba(24, 27, 34, 0.75) 0%, rgba(12, 14, 18, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(24, 27, 34, 0.75) 0%, rgba(12, 14, 18, 0.92) 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
 
     .premium-card:hover {
-      border-color: rgba(148, 163, 184, 0.3);
+      border-color: rgba(148, 163, 184, 0.28);
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
         0 20px 40px -20px rgba(30, 58, 138, 0.25);
-      transform: translateY(-2px);
     }
 
     @keyframes pulse-ring {
@@ -70,6 +70,22 @@
       background: #ef4444;
       animation: pulse-ring 1.5s infinite;
     }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.4);
+    }
   </style>
 </head>
 <body class="bg-[#050608] text-zinc-100 antialiased selection:bg-sky-400 selection:text-[#050608]">
@@ -78,7 +94,6 @@
        1. WEBSITE COMERCIAL (LANDING PAGE & SEÇÕES)
   ====================================================================== -->
   <div id="public-site" class="relative">
-    <!-- Grade Técnica de Fundo -->
     <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
 
     <!-- Header -->
@@ -399,15 +414,12 @@
       </div>
     </section>
 
-    <!-- CTA & Rodapé -->
- <!-- Seção de Contato & Rodapé -->
+    <!-- Seção de Contato -->
     <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] relative z-10 overflow-hidden">
-      <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[300px] bg-sky-500/[0.07] blur-[120px] rounded-full pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto relative z-10">
         <div class="grid lg:grid-cols-12 gap-12 items-start">
-          <!-- Coluna Esquerda (lg:col-span-5): Informações & Canais -->
           <div class="lg:col-span-5 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-950/20 border border-sky-400/20 text-xs font-semibold uppercase tracking-widest text-sky-300/90">
               <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
@@ -425,10 +437,10 @@
             <div class="divide-y divide-white/[0.06] border-t border-b border-white/[0.06]">
               <a href="mailto:contato.anthonypereira@gmail.com" class="py-4 flex items-center gap-3.5 text-sm text-zinc-300 hover:text-sky-300 transition group">
                 <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0" stroke-width="1.5"></i>
-                <span class="font-mono text-xs sm:text-sm">contato.anthonypereira@gmail.com</span>
+                <span class="font-mono text-xs sm:text-sm break-all">contato.anthonypereira@gmail.com</span>
               </a>
 
-              <a href="https://www.instagram.com/pereiraanthony.co" target="_blank" rel="noopener noreferrer" class="py-4 flex items-center gap-3.5 text-sm text-zinc-300 hover:text-sky-300 transition group">
+              <a href="https://www.instagram.com/pereiranthony.co" target="_blank" rel="noopener noreferrer" class="py-4 flex items-center gap-3.5 text-sm text-zinc-300 hover:text-sky-300 transition group">
                 <i data-lucide="instagram" class="w-4 h-4 text-sky-400 shrink-0" stroke-width="1.5"></i>
                 <span>Instagram Profissional: <strong class="font-medium text-zinc-200 group-hover:text-sky-300">@pereiraanthony.co</strong></span>
               </a>
@@ -440,7 +452,6 @@
             </div>
           </div>
 
-          <!-- Coluna Direita (lg:col-span-7): Formulário & Confirmação -->
           <div class="lg:col-span-7">
             <div id="contact-form-card" class="premium-card rounded-sm p-8 sm:p-10">
               <form onsubmit="handleContactSubmit(event)" class="space-y-5">
@@ -487,7 +498,6 @@
               </form>
             </div>
 
-            <!-- Estado de Confirmação -->
             <div id="contact-success-card" class="hidden premium-card rounded-sm p-8 sm:p-10 border-sky-400/30">
               <div class="flex items-start gap-4">
                 <div class="w-10 h-10 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center shrink-0">
@@ -513,7 +523,6 @@
     <footer class="bg-[#07090d] border-t border-white/[0.06] relative z-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.06]">
-          <!-- Marca & Monograma -->
           <div class="md:col-span-5 space-y-4">
             <div class="flex items-center gap-3">
               <img src="/Pereira-Anthony-Co.-Technologies/monograma.png" alt="Monograma Pereira Anthony Co. | Technologies" class="w-10 h-10 rounded-sm object-contain bg-[#050608] border border-white/[0.08] p-1" />
@@ -527,7 +536,6 @@
             </p>
           </div>
 
-          <!-- Navegação -->
           <div class="md:col-span-3 space-y-3">
             <div class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Navegação</div>
             <ul class="space-y-2 text-xs text-zinc-400">
@@ -540,15 +548,14 @@
             </ul>
           </div>
 
-          <!-- Canais & Acesso -->
           <div class="md:col-span-4 space-y-3">
             <div class="text-xs font-semibold uppercase tracking-widest text-sky-400/80">Canais Oficiais</div>
             <ul class="space-y-2.5 text-xs text-zinc-400">
               <li>
-                <a href="mailto:contato.anthonypereira@gmail.com" class="hover:text-sky-300 transition font-mono">contato.anthonypereira@gmail.com</a>
+                <a href="mailto:contato.anthonypereira@gmail.com" class="hover:text-sky-300 transition font-mono break-all">contato.anthonypereira@gmail.com</a>
               </li>
               <li>
-                <a href="https://www.instagram.com/pereiraanthony.co" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">Instagram: @pereiraanthony.co</a>
+                <a href="https://www.instagram.com/pereiranthony.co" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">Instagram: @pereiraanthony.co</a>
               </li>
               <li>
                 <a href="https://www.instagram.com/zfelipeanthony" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">Instagram Pessoal: @zfelipeanthony</a>
@@ -561,7 +568,6 @@
           </div>
         </div>
 
-        <!-- Direitos, Política de Privacidade e Termos e Condições -->
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div>
             © 2026 Pereira Anthony Co. | Technologies — Anthony Felipe Pereira da Silva. Todos os direitos reservados.
@@ -573,9 +579,10 @@
         </div>
       </div>
     </footer>
-   </div>
+  </div>
+
   <!-- =====================================================================
-       2. MODAL DE LOGIN (SEM CADASTRO PÚBLICO E SEM RECUPERAÇÃO AUTOMÁTICA)
+       2. MODAL DE LOGIN
   ====================================================================== -->
   <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050608]/85 backdrop-blur-md p-4">
     <div class="w-full max-w-md premium-card rounded-sm p-7 relative">
@@ -617,11 +624,14 @@
   <!-- =====================================================================
        3. DASHBOARD COMPLETO (MODO DEMO, CLIENTE REAL E PAINEL ADMIN)
   ====================================================================== -->
-  <div id="dashboard-app" class="hidden min-h-screen flex bg-[#050608] relative">
+  <div id="dashboard-app" class="hidden min-h-screen bg-[#050608] relative">
     <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
 
+    <!-- Backdrop Mobile Sidebar -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
     <!-- Sidebar -->
-    <aside class="w-64 bg-[#080a0f]/95 border-r border-white/[0.06] flex flex-col fixed inset-y-0 left-0 z-40">
+    <aside id="dashboard-sidebar" class="w-64 bg-[#080a0f]/95 backdrop-blur-xl border-r border-white/[0.06] flex flex-col fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="h-16 px-5 flex items-center justify-between border-b border-white/[0.06]">
         <div class="flex items-center gap-2.5 font-semibold text-white text-sm">
           <div class="w-8 h-8 rounded-sm bg-sky-950/30 border border-sky-400/20 flex items-center justify-center">
@@ -629,28 +639,33 @@
           </div>
           <span>Digital Care</span>
         </div>
-        <span id="role-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm bg-sky-950/40 text-sky-300 border border-sky-400/20">DEMO</span>
+        <div class="flex items-center gap-2">
+          <span id="role-badge" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm bg-sky-950/40 text-sky-300 border border-sky-400/20">DEMO</span>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-zinc-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+          </button>
+        </div>
       </div>
 
-      <nav class="flex-1 p-3 space-y-1 text-sm">
-        <button onclick="switchTab('overview')" data-tab="overview" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm bg-sky-950/40 text-sky-300 border border-sky-400/20 font-medium">
-          <i data-lucide="layout-dashboard" class="w-4 h-4" stroke-width="1.5"></i> Visão Geral
+      <nav class="flex-1 p-3 space-y-1 text-sm overflow-y-auto">
+        <button onclick="switchTab('overview'); toggleMobileSidebar(false);" data-tab="overview" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm bg-sky-950/40 text-sky-300 border border-sky-400/20 font-medium">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" stroke-width="1.5"></i> Visão Geral
         </button>
-        <button onclick="switchTab('websites')" data-tab="websites" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
-          <i data-lucide="globe" class="w-4 h-4" stroke-width="1.5"></i> Websites
+        <button onclick="switchTab('websites'); toggleMobileSidebar(false);" data-tab="websites" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="globe" class="w-4 h-4 shrink-0" stroke-width="1.5"></i> Websites
         </button>
-        <button onclick="switchTab('maintenance')" data-tab="maintenance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
-          <i data-lucide="wrench" class="w-4 h-4" stroke-width="1.5"></i> Manutenção
+        <button onclick="switchTab('maintenance'); toggleMobileSidebar(false);" data-tab="maintenance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="wrench" class="w-4 h-4 shrink-0" stroke-width="1.5"></i> Manutenção
         </button>
-        <button onclick="switchTab('support')" data-tab="support" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
-          <span class="flex items-center gap-3"><i data-lucide="message-square-plus" class="w-4 h-4" stroke-width="1.5"></i> Pedidos & Suporte</span>
+        <button onclick="switchTab('support'); toggleMobileSidebar(false);" data-tab="support" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="message-square-plus" class="w-4 h-4 shrink-0" stroke-width="1.5"></i> Pedidos & Suporte</span>
           <span id="pending-tickets-badge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white">0</span>
         </button>
-        <button onclick="switchTab('activity')" data-tab="activity" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
-          <i data-lucide="history" class="w-4 h-4" stroke-width="1.5"></i> Atividades
+        <button onclick="switchTab('activity'); toggleMobileSidebar(false);" data-tab="activity" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="history" class="w-4 h-4 shrink-0" stroke-width="1.5"></i> Atividades
         </button>
-        <button onclick="switchTab('settings')" data-tab="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
-          <i data-lucide="user-cog" class="w-4 h-4" stroke-width="1.5"></i> Perfil & Conta
+        <button onclick="switchTab('settings'); toggleMobileSidebar(false);" data-tab="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-zinc-400 hover:bg-white/[0.03] hover:text-white border border-transparent">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" stroke-width="1.5"></i> Perfil & Conta
         </button>
       </nav>
 
@@ -662,30 +677,33 @@
     </aside>
 
     <!-- Conteúdo Principal -->
-    <div class="flex-1 ml-64 flex flex-col min-h-screen relative z-10">
-      <!-- Topbar com Notificações e Perfil -->
-      <header class="h-16 bg-[#080a0f]/85 backdrop-blur-xl border-b border-white/[0.06] px-6 flex items-center justify-between sticky top-0 z-30">
-        <div class="flex items-center gap-3">
-          <h2 id="page-title" class="font-semibold text-white text-base">Visão Geral</h2>
-          <span id="demo-banner" class="hidden text-[11px] uppercase tracking-widest bg-sky-950/40 text-sky-300 border border-sky-400/20 px-2.5 py-1 rounded-sm">
-            Ambiente de Demonstração — Dados Simulados
+    <div class="flex-1 lg:ml-64 min-w-0 flex flex-col min-h-screen relative z-10">
+      <!-- Topbar -->
+      <header class="h-16 bg-[#080a0f]/85 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-sm bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-white">
+            <i data-lucide="menu" class="w-4 h-4" stroke-width="1.5"></i>
+          </button>
+          <h2 id="page-title" class="font-semibold text-white text-base truncate">Visão Geral</h2>
+          <span id="demo-banner" class="hidden md:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest bg-sky-950/40 text-sky-300 border border-sky-400/20 px-2.5 py-1 rounded-sm shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+            Modo Demo
           </span>
         </div>
 
-        <div class="flex items-center gap-4">
-          <!-- Botão Exclusivo Admin: Adicionar Novo Site -->
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <!-- Botão Exclusivo Admin -->
           <button id="btn-admin-add-site" onclick="openAddSiteModal()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-gradient-to-b from-white to-zinc-200 text-zinc-950 text-xs font-medium shadow-[0_0_25px_rgba(255,255,255,0.12)] hover:opacity-95 transition">
-            <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5"></i> Adicionar Site
+            <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5"></i> <span class="hidden sm:inline">Adicionar Site</span>
           </button>
 
-          <!-- Sininho de Notificações com Alerta Vermelho e Som -->
+          <!-- Notificações -->
           <div class="relative">
             <button onclick="toggleNotifications()" class="relative p-2 rounded-sm bg-[#07090d]/90 hover:border-sky-400/40 text-zinc-300 border border-white/[0.08] transition">
               <i data-lucide="bell" class="w-4 h-4" stroke-width="1.5"></i>
               <span id="notif-dot" class="hidden badge-pulse absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-[10px] font-bold text-white flex items-center justify-center">0</span>
             </button>
-            <!-- Dropdown Notificações -->
-            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 premium-card rounded-sm p-4 z-50">
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 premium-card rounded-sm p-4 z-50">
               <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.06]">
                 <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Notificações</span>
                 <button onclick="markAllRead()" class="text-[11px] text-sky-300 hover:underline">Marcar como lidas</button>
@@ -694,87 +712,128 @@
             </div>
           </div>
 
-          <!-- Resumo Perfil Topbar -->
+          <!-- Perfil Topbar -->
           <div onclick="switchTab('settings')" class="flex items-center gap-2.5 cursor-pointer pl-3 border-l border-white/[0.06]">
-            <img id="topbar-avatar" src="" alt="Avatar" class="w-8 h-8 rounded-sm object-cover border border-white/15" />
-            <div class="hidden sm:block text-left">
-              <div id="topbar-name" class="text-xs font-semibold text-white">Usuário</div>
-              <div id="topbar-plan" class="text-[10px] font-mono text-sky-400">Plano</div>
+            <img id="topbar-avatar" src="" alt="Avatar" class="w-8 h-8 rounded-sm object-cover border border-white/15 shrink-0" />
+            <div class="hidden sm:block text-left max-w-[160px]">
+              <div id="topbar-name" class="text-xs font-semibold text-white truncate">Usuário</div>
+              <div id="topbar-plan" class="text-[10px] font-mono text-sky-400 truncate">Plano</div>
             </div>
           </div>
         </div>
       </header>
 
       <!-- Conteúdo Dinâmico das Abas -->
-      <main class="p-6 flex-1 space-y-6">
+      <main class="p-4 sm:p-6 flex-1 max-w-7xl w-full mx-auto space-y-6">
 
         <!-- ABA: VISÃO GERAL -->
         <section id="tab-overview" class="tab-content space-y-6">
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="premium-card p-5 rounded-sm">
+          <!-- KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="premium-card p-5 rounded-sm min-w-0">
               <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
                 <span>Sites Monitorados</span>
-                <i data-lucide="globe" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
+                <div class="w-7 h-7 rounded-sm bg-sky-950/40 border border-sky-400/20 flex items-center justify-center">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400" stroke-width="1.5"></i>
+                </div>
               </div>
               <div id="kpi-sites-count" class="text-2xl font-semibold text-white font-mono">0</div>
-              <div class="text-xs text-sky-300 mt-1">Telemetria ativa</div>
+              <div class="text-xs text-sky-300 mt-1 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Telemetria ativa
+              </div>
             </div>
-            <div class="premium-card p-5 rounded-sm">
+
+            <div class="premium-card p-5 rounded-sm min-w-0">
               <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
-                <span>Média Performance (Mobile)</span>
-                <i data-lucide="gauge" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
+                <span>Performance Média</span>
+                <div class="w-7 h-7 rounded-sm bg-sky-950/40 border border-sky-400/20 flex items-center justify-center">
+                  <i data-lucide="gauge" class="w-3.5 h-3.5 text-sky-400" stroke-width="1.5"></i>
+                </div>
               </div>
               <div id="kpi-perf-score" class="text-2xl font-semibold text-white font-mono">--</div>
-              <div class="text-xs text-zinc-400 mt-1">Google PageSpeed Insights</div>
+              <div class="text-xs text-zinc-400 mt-1">Google PageSpeed Mobile</div>
             </div>
-            <div class="premium-card p-5 rounded-sm">
+
+            <div class="premium-card p-5 rounded-sm min-w-0">
               <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
                 <span>Pedidos Pendentes</span>
-                <i data-lucide="ticket" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
+                <div class="w-7 h-7 rounded-sm bg-sky-950/40 border border-sky-400/20 flex items-center justify-center">
+                  <i data-lucide="ticket" class="w-3.5 h-3.5 text-sky-400" stroke-width="1.5"></i>
+                </div>
               </div>
               <div id="kpi-pending-tickets" class="text-2xl font-semibold text-white font-mono">0</div>
-              <div class="text-xs text-zinc-400 mt-1">Acompanhamento de chamados</div>
+              <div class="text-xs text-zinc-400 mt-1">Fila de atendimento</div>
             </div>
-            <div class="premium-card p-5 rounded-sm">
+
+            <div class="premium-card p-5 rounded-sm min-w-0">
               <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
                 <span>Ações de Manutenção</span>
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400" stroke-width="1.5"></i>
+                <div class="w-7 h-7 rounded-sm bg-sky-950/40 border border-sky-400/20 flex items-center justify-center">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-sky-400" stroke-width="1.5"></i>
+                </div>
               </div>
               <div id="kpi-maintenance-count" class="text-2xl font-semibold text-white font-mono">0</div>
               <div class="text-xs text-zinc-400 mt-1">Registros concluídos</div>
             </div>
           </div>
 
-          <!-- Gráficos Detalhados -->
-          <div class="grid lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 premium-card p-6 rounded-sm">
-           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div>
-                  <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Histórico</span>
-                  <h3 class="font-semibold text-white text-sm mt-0.5">Latência do Servidor (ms) & Evolução de Performance</h3>
+          <!-- Gráficos Reformados & Seletor de Site -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Gráfico 1: Telemetria Suave -->
+            <div class="xl:col-span-8 premium-card p-5 sm:p-6 rounded-sm min-w-0 flex flex-col justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-white/[0.06]">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Telemetria</span>
+                    <span class="text-[10px] font-mono text-zinc-500">• Fuso Cuiabá (AMT)</span>
+                  </div>
+                  <h3 class="font-semibold text-white text-sm sm:text-base mt-0.5 truncate">Latência (ms) & Score de Performance</h3>
                 </div>
-                <select id="chart-site-select" onchange="handleChartSiteChange()" class="px-3 py-1.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-zinc-200 focus:border-sky-400/50 focus:outline-none">
-                  <option value="ALL">Todos os Sites (Média)</option>
-                </select>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <label for="chart-site-select" class="sr-only">Selecionar Website</label>
+                  <select id="chart-site-select" onchange="handleChartSiteChange()" class="w-full sm:w-auto max-w-[240px] px-3 py-1.5 rounded-sm bg-[#07090d] border border-white/15 text-xs text-zinc-200 focus:border-sky-400/50 focus:outline-none truncate">
+                    <option value="ALL">Todos os Sites (Média)</option>
+                  </select>
+                </div>
               </div>
 
-            <div class="premium-card p-6 rounded-sm">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Auditoria</span>
-              <h3 class="font-semibold text-white text-sm mt-0.5 mb-4">Métricas Lighthouse</h3>
-              <div class="h-64">
+              <div class="relative w-full h-64 sm:h-72">
+                <canvas id="latencyChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Gráfico 2: Auditoria Lighthouse (Radar Elegante + Barras Limpas) -->
+            <div class="xl:col-span-4 premium-card p-5 sm:p-6 rounded-sm min-w-0 flex flex-col justify-between">
+              <div class="pb-3 mb-3 border-b border-white/[0.06]">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">Auditoria</span>
+                <h3 id="lighthouse-site-title" class="font-semibold text-white text-sm sm:text-base mt-0.5 truncate">Índices Lighthouse</h3>
+              </div>
+
+              <div class="relative w-full h-44 mx-auto">
                 <canvas id="scoresChart"></canvas>
               </div>
+
+              <!-- Indicadores numéricos limpos abaixo do radar -->
+              <div id="lighthouse-pills" class="grid grid-cols-2 gap-2 pt-3 mt-3 border-t border-white/[0.06] text-xs"></div>
             </div>
           </div>
 
-          <!-- Resumo Sites & Últimas Atividades -->
-          <div class="grid lg:grid-cols-2 gap-6">
-            <div class="premium-card p-6 rounded-sm">
-              <h3 class="font-semibold text-white text-sm mb-4">Status dos Websites</h3>
+          <!-- Resumo Sites & Últimas Atividades (Enquadrados e sem vazamento) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="premium-card p-5 sm:p-6 rounded-sm min-w-0 flex flex-col">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.06]">
+                <h3 class="font-semibold text-white text-sm">Status dos Websites</h3>
+                <button onclick="switchTab('websites')" class="text-xs text-sky-400 hover:text-sky-300 transition shrink-0">Ver todos →</button>
+              </div>
               <div id="overview-sites-list" class="space-y-3"></div>
             </div>
-            <div class="premium-card p-6 rounded-sm">
-              <h3 class="font-semibold text-white text-sm mb-4">Últimas Manutenções</h3>
+
+            <div class="premium-card p-5 sm:p-6 rounded-sm min-w-0 flex flex-col">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.06]">
+                <h3 class="font-semibold text-white text-sm">Últimas Manutenções</h3>
+                <button onclick="switchTab('maintenance')" class="text-xs text-sky-400 hover:text-sky-300 transition shrink-0">Histórico →</button>
+              </div>
               <div id="overview-activity-list" class="space-y-3"></div>
             </div>
           </div>
@@ -782,7 +841,7 @@
 
         <!-- ABA: WEBSITES -->
         <section id="tab-websites" class="tab-content hidden space-y-6">
-          <div id="websites-grid" class="grid md:grid-cols-2 gap-6"></div>
+          <div id="websites-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
 
         <!-- ABA: MANUTENÇÃO -->
@@ -846,7 +905,7 @@
               </form>
             </div>
 
-            <div class="lg:col-span-2 premium-card p-6 rounded-sm">
+            <div class="lg:col-span-2 premium-card p-6 rounded-sm min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h3 class="font-semibold text-white text-base">Pedidos Enviados & Respostas</h3>
                 <select id="ticket-filter" onchange="renderTickets()" class="px-3 py-1.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs text-zinc-300 focus:border-sky-400/50 focus:outline-none">
@@ -872,22 +931,22 @@
         <!-- ABA: PERFIL & CONTA -->
         <section id="tab-settings" class="tab-content hidden space-y-6">
           <div class="grid lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 premium-card p-6 rounded-sm">
+            <div class="lg:col-span-2 premium-card p-6 rounded-sm min-w-0">
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-white/[0.06]">
-                <img id="profile-avatar" src="" alt="Foto de Perfil" class="w-20 h-20 rounded-sm object-cover border border-sky-400/30" />
-                <div>
+                <img id="profile-avatar" src="" alt="Foto de Perfil" class="w-20 h-20 rounded-sm object-cover border border-sky-400/30 shrink-0" />
+                <div class="min-w-0">
                   <span id="profile-status" class="px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold bg-sky-950/40 text-sky-300 border border-sky-400/20">Conta Ativa</span>
-                  <h3 id="profile-empresa" class="text-xl font-semibold text-white mt-2">Nome da Empresa</h3>
-                  <p id="profile-responsavel" class="text-sm text-zinc-400">Responsável</p>
+                  <h3 id="profile-empresa" class="text-xl font-semibold text-white mt-2 break-words">Nome da Empresa</h3>
+                  <p id="profile-responsavel" class="text-sm text-zinc-400 break-words">Responsável</p>
                 </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4 pt-6 text-sm">
-                <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+                <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] min-w-0">
                   <div class="text-xs text-zinc-400">E-mail Cadastrado</div>
-                  <div id="profile-email" class="font-medium text-white mt-1">email@dominio.com.br</div>
+                  <div id="profile-email" class="font-medium text-white mt-1 break-all">email@dominio.com.br</div>
                 </div>
-                <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
+                <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] min-w-0">
                   <div class="text-xs text-zinc-400">Plano Digital Care Contratado</div>
                   <div id="profile-plano" class="font-semibold text-sky-400 mt-1">Growth & Evolution</div>
                 </div>
@@ -923,7 +982,7 @@
     </div>
   </div>
 
-    <!-- =====================================================================
+  <!-- =====================================================================
        MODAL INSTITUCIONAL: POLÍTICA DE PRIVACIDADE & TERMOS E CONDIÇÕES
   ====================================================================== -->
   <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050608]/85 backdrop-blur-md p-4">
@@ -999,7 +1058,20 @@
     let latencyChartInstance = null;
     let scoresChartInstance = null;
     let selectedChartSiteId = 'ALL';
-    
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('dashboard-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
     function playNotificationSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1052,7 +1124,13 @@
           { data: '03/12', id_site: 'SITE-101', latencia_ms: 150, score_mobile: 91, score_desktop: 97 },
           { data: '04/12', id_site: 'SITE-101', latencia_ms: 145, score_mobile: 93, score_desktop: 98 },
           { data: '05/12', id_site: 'SITE-101', latencia_ms: 141, score_mobile: 94, score_desktop: 99 },
-          { data: '06/12', id_site: 'SITE-101', latencia_ms: 138, score_mobile: 94, score_desktop: 99 }
+          { data: '06/12', id_site: 'SITE-101', latencia_ms: 138, score_mobile: 94, score_desktop: 99 },
+          { data: '01/12', id_site: 'SITE-102', latencia_ms: 192, score_mobile: 84, score_desktop: 92 },
+          { data: '02/12', id_site: 'SITE-102', latencia_ms: 185, score_mobile: 85, score_desktop: 93 },
+          { data: '03/12', id_site: 'SITE-102', latencia_ms: 179, score_mobile: 86, score_desktop: 94 },
+          { data: '04/12', id_site: 'SITE-102', latencia_ms: 172, score_mobile: 88, score_desktop: 95 },
+          { data: '05/12', id_site: 'SITE-102', latencia_ms: 168, score_mobile: 89, score_desktop: 96 },
+          { data: '06/12', id_site: 'SITE-102', latencia_ms: 164, score_mobile: 89, score_desktop: 96 }
         ],
         chamados: [
           {
@@ -1101,6 +1179,7 @@
 
     function startDemoMode() {
       isDemo = true;
+      selectedChartSiteId = 'ALL';
       const demo = getDemoData();
       currentUser = demo.user;
       appState = demo;
@@ -1132,6 +1211,7 @@
         const data = await res.json();
         if (data.success) {
           isDemo = false;
+          selectedChartSiteId = 'ALL';
           currentUser = data.user;
           closeLoginModal();
           await syncRealData();
@@ -1163,7 +1243,7 @@
       }
     }
 
-   function enterDashboard() {
+    function enterDashboard() {
       const publicSite = document.getElementById('public-site');
       const dashApp = document.getElementById('dashboard-app');
 
@@ -1180,7 +1260,10 @@
       }
 
       const demoBanner = document.getElementById('demo-banner');
-      if (demoBanner) demoBanner.classList.toggle('hidden', !isDemo);
+      if (demoBanner) {
+        demoBanner.classList.toggle('hidden', !isDemo);
+        if (isDemo) demoBanner.classList.add('md:inline-flex');
+      }
 
       const addSiteBtn = document.getElementById('btn-admin-add-site');
       if (addSiteBtn) {
@@ -1194,7 +1277,7 @@
       renderAllDashboard();
     }
 
-   function logout() {
+    function logout() {
       clearInterval(pollingInterval);
       currentUser = null;
       isDemo = false;
@@ -1206,6 +1289,7 @@
       }
       if (publicSite) publicSite.classList.remove('hidden');
     }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + tabName).classList.remove('hidden');
@@ -1229,17 +1313,21 @@
         settings: 'Perfil & Conta'
       };
       document.getElementById('page-title').textContent = titles[tabName] || 'Dashboard';
+
+      if (tabName === 'overview') {
+        requestAnimationFrame(() => renderCharts());
+      }
     }
 
     function renderAllDashboard() {
       renderProfile();
       renderNotifications();
       renderKPIs();
-      renderCharts();
       renderWebsites();
       renderMaintenance();
       renderTickets();
       lucide.createIcons();
+      requestAnimationFrame(() => renderCharts());
     }
 
     function renderProfile() {
@@ -1281,7 +1369,7 @@
       }
       listEl.innerHTML = appState.notificacoes.map(n => `
         <div class="p-2.5 rounded-sm ${n.lida === 'NAO' ? 'bg-sky-950/40 border border-sky-400/20' : 'bg-[#07090d]/90 border border-white/[0.06]'}">
-          <p class="text-zinc-200">${n.mensagem}</p>
+          <p class="text-zinc-200 break-words">${n.mensagem}</p>
           <span class="text-[10px] font-mono text-zinc-500">${n.data}</span>
         </div>
       `).join('');
@@ -1315,7 +1403,7 @@
       badge.classList.toggle('hidden', pending === 0);
     }
 
-   function formatCuiabaDateTime(value) {
+    function formatCuiabaDateTime(value) {
       if (!value) return '';
       const str = String(value).trim();
 
@@ -1346,8 +1434,8 @@
       const getPart = (type) => parts.find(p => p.type === type)?.value || '';
       return `${getPart('day')}/${getPart('month')}`;
     }
-    
-   function populateChartSiteSelect(sites) {
+
+    function populateChartSiteSelect(sites) {
       const select = document.getElementById('chart-site-select');
       if (!select) return;
 
@@ -1382,7 +1470,6 @@
         let mobScores = [];
 
         if (selectedChartSiteId === 'ALL') {
-          // Agrupa por data formatada para calcular a média entre os sites
           const grouped = new Map();
           rawHist.forEach(h => {
             const key = formatCuiabaDateTime(h.data);
@@ -1411,13 +1498,49 @@
         if (canvas1 && typeof Chart !== 'undefined') {
           const ctx1 = canvas1.getContext('2d');
           if (latencyChartInstance) latencyChartInstance.destroy();
+
+          const gradLat = ctx1.createLinearGradient(0, 0, 0, 260);
+          gradLat.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+          gradLat.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+
+          const gradScore = ctx1.createLinearGradient(0, 0, 0, 260);
+          gradScore.addColorStop(0, 'rgba(167, 243, 208, 0.16)');
+          gradScore.addColorStop(1, 'rgba(167, 243, 208, 0.0)');
+
           latencyChartInstance = new Chart(ctx1, {
             type: 'line',
             data: {
               labels,
               datasets: [
-                { label: 'Latência (ms)', data: latencies, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', tension: 0.35, fill: true },
-                { label: 'Score Mobile', data: mobScores, borderColor: '#7dd3fc', tension: 0.35 }
+                {
+                  label: 'Latência (ms)',
+                  data: latencies,
+                  borderColor: '#38bdf8',
+                  borderWidth: 2,
+                  backgroundColor: gradLat,
+                  tension: 0.42,
+                  fill: true,
+                  pointRadius: 2.5,
+                  pointHoverRadius: 5,
+                  pointBackgroundColor: '#050608',
+                  pointBorderColor: '#38bdf8',
+                  pointBorderWidth: 2
+                },
+                {
+                  label: 'Score Mobile',
+                  data: mobScores,
+                  borderColor: '#6ee7b7',
+                  borderWidth: 2,
+                  borderDash: [4, 4],
+                  backgroundColor: gradScore,
+                  tension: 0.42,
+                  fill: true,
+                  pointRadius: 2.5,
+                  pointHoverRadius: 5,
+                  pointBackgroundColor: '#050608',
+                  pointBorderColor: '#6ee7b7',
+                  pointBorderWidth: 2
+                }
               ]
             },
             options: {
@@ -1425,38 +1548,106 @@
               maintainAspectRatio: false,
               interaction: { mode: 'index', intersect: false },
               plugins: {
-                legend: { labels: { color: '#a1a1aa', font: { size: 11 } } },
+                legend: {
+                  position: 'top',
+                  align: 'end',
+                  labels: {
+                    color: '#a1a1aa',
+                    usePointStyle: true,
+                    pointStyle: 'circle',
+                    boxWidth: 6,
+                    font: { size: 11, family: 'Inter' }
+                  }
+                },
                 tooltip: {
+                  backgroundColor: 'rgba(8, 10, 15, 0.95)',
+                  borderColor: 'rgba(56, 189, 248, 0.3)',
+                  borderWidth: 1,
+                  titleColor: '#f4f4f5',
+                  bodyColor: '#d4d4d8',
+                  padding: 10,
+                  cornerRadius: 4,
                   callbacks: {
                     title: (items) => items.length ? `Data (Cuiabá): ${items[0].label}` : ''
                   }
                 }
               },
               scales: {
-                x: { ticks: { color: '#a1a1aa', font: { size: 11 }, maxRotation: 35, minRotation: 0, autoSkip: true, maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                y: { ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                x: {
+                  border: { display: false },
+                  ticks: { color: '#71717a', font: { size: 11 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 7 },
+                  grid: { display: false }
+                },
+                y: {
+                  border: { display: false },
+                  beginAtZero: true,
+                  ticks: { color: '#71717a', font: { size: 11 } },
+                  grid: { color: 'rgba(255,255,255,0.04)', tickLength: 0 }
+                }
               }
             }
           });
         }
 
-        const selectedSite = selectedChartSiteId === 'ALL'
-          ? (sites[0] || { score_mobile: 0, score_desktop: 0, score_seo: 0, score_acessibilidade: 0 })
-          : (sites.find(s => String(s.id_site) === String(selectedChartSiteId)) || sites[0] || { score_mobile: 0, score_desktop: 0, score_seo: 0, score_acessibilidade: 0 });
+        // Seleciona site para Lighthouse (média se ALL)
+        let lhData = { title: 'Média Geral dos Sites', mobile: 0, desktop: 0, seo: 0, acess: 0 };
+        if (selectedChartSiteId === 'ALL' && sites.length > 0) {
+          lhData = {
+            title: 'Média Geral dos Sites',
+            mobile: Math.round(sites.reduce((a, s) => a + Number(s.score_mobile || 0), 0) / sites.length),
+            desktop: Math.round(sites.reduce((a, s) => a + Number(s.score_desktop || 0), 0) / sites.length),
+            seo: Math.round(sites.reduce((a, s) => a + Number(s.score_seo || 0), 0) / sites.length),
+            acess: Math.round(sites.reduce((a, s) => a + Number(s.score_acessibilidade || 0), 0) / sites.length)
+          };
+        } else {
+          const s = sites.find(item => String(item.id_site) === String(selectedChartSiteId)) || sites[0];
+          if (s) {
+            lhData = {
+              title: s.nome_site,
+              mobile: Number(s.score_mobile || 0),
+              desktop: Number(s.score_desktop || 0),
+              seo: Number(s.score_seo || 0),
+              acess: Number(s.score_acessibilidade || 0)
+            };
+          }
+        }
+
+        const lhTitleEl = document.getElementById('lighthouse-site-title');
+        if (lhTitleEl) lhTitleEl.textContent = lhData.title;
+
+        const lhPillsEl = document.getElementById('lighthouse-pills');
+        if (lhPillsEl) {
+          const metrics = [
+            { label: 'Mobile', val: lhData.mobile, color: 'text-sky-300' },
+            { label: 'Desktop', val: lhData.desktop, color: 'text-emerald-300' },
+            { label: 'SEO', val: lhData.seo, color: 'text-sky-400' },
+            { label: 'Acessib.', val: lhData.acess, color: 'text-zinc-200' }
+          ];
+          lhPillsEl.innerHTML = metrics.map(m => `
+            <div class="px-2.5 py-1.5 rounded-sm bg-[#07090d]/90 border border-white/[0.06] flex items-center justify-between">
+              <span class="text-zinc-400 text-[11px]">${m.label}</span>
+              <span class="font-mono font-semibold ${m.color}">${m.val}</span>
+            </div>
+          `).join('');
+        }
 
         const canvas2 = document.getElementById('scoresChart');
         if (canvas2 && typeof Chart !== 'undefined') {
           const ctx2 = canvas2.getContext('2d');
           if (scoresChartInstance) scoresChartInstance.destroy();
           scoresChartInstance = new Chart(ctx2, {
-            type: 'bar',
+            type: 'radar',
             data: {
               labels: ['Mobile', 'Desktop', 'SEO', 'Acessib.'],
               datasets: [{
-                label: selectedSite.nome_site || 'Pontuação',
-                data: [selectedSite.score_mobile, selectedSite.score_desktop, selectedSite.score_seo, selectedSite.score_acessibilidade],
-                backgroundColor: ['#38bdf8', '#7dd3fc', '#0284c7', '#94a3b8'],
-                borderRadius: 2
+                label: lhData.title,
+                data: [lhData.mobile, lhData.desktop, lhData.seo, lhData.acess],
+                backgroundColor: 'rgba(56, 189, 248, 0.16)',
+                borderColor: '#38bdf8',
+                borderWidth: 2,
+                pointBackgroundColor: '#050608',
+                pointBorderColor: '#7dd3fc',
+                pointRadius: 3
               }]
             },
             options: {
@@ -1464,8 +1655,14 @@
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
               scales: {
-                x: { ticks: { color: '#a1a1aa' }, grid: { display: false } },
-                y: { max: 100, ticks: { color: '#71717a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                r: {
+                  min: 0,
+                  max: 100,
+                  ticks: { display: false, stepSize: 25 },
+                  angleLines: { color: 'rgba(255,255,255,0.06)' },
+                  grid: { color: 'rgba(255,255,255,0.06)' },
+                  pointLabels: { color: '#a1a1aa', font: { size: 11, family: 'Inter' } }
+                }
               }
             }
           });
@@ -1479,31 +1676,33 @@
       const isAdmin = currentUser.role === 'admin';
       const sites = appState.websites;
 
-      document.getElementById('overview-sites-list').innerHTML = sites.map(s => `
-        <div class="flex items-center justify-between p-3.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08]">
-          <div>
-            <div class="font-medium text-sm text-white">${s.nome_site}</div>
-            <div class="text-xs text-zinc-400 font-mono">${s.url_site} • ${s.latencia_ms}ms</div>
+      document.getElementById('overview-sites-list').innerHTML = sites.length
+        ? sites.map(s => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] min-w-0">
+            <div class="min-w-0 flex-1">
+              <div class="font-medium text-sm text-white truncate">${s.nome_site}</div>
+              <div class="text-xs text-zinc-400 font-mono truncate mt-0.5">${s.url_site} <span class="text-zinc-500">• ${s.latencia_ms}ms</span></div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-sm text-[10px] uppercase tracking-widest font-semibold ${s.status === 'Online' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' : 'bg-rose-950/40 text-rose-400 border border-rose-500/30'}">
+              ${s.status}
+            </span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold ${s.status === 'Online' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' : 'bg-rose-950/40 text-rose-400 border border-rose-500/30'}">
-            ${s.status}
-          </span>
-        </div>
-      `).join('');
+        `).join('')
+        : '<p class="text-xs text-zinc-500">Nenhum website cadastrado.</p>';
 
       document.getElementById('websites-grid').innerHTML = sites.map(s => `
-        <div class="premium-card p-6 rounded-sm space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-semibold text-white text-base">${s.nome_site}</h3>
-                <span class="px-2 py-0.5 rounded-sm text-[10px] uppercase tracking-widest font-semibold ${s.status === 'Online' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' : 'bg-rose-950/40 text-rose-400 border border-rose-500/30'}">${s.status}</span>
+        <div class="premium-card p-6 rounded-sm space-y-4 min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-semibold text-white text-base truncate">${s.nome_site}</h3>
+                <span class="shrink-0 px-2 py-0.5 rounded-sm text-[10px] uppercase tracking-widest font-semibold ${s.status === 'Online' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' : 'bg-rose-950/40 text-rose-400 border border-rose-500/30'}">${s.status}</span>
               </div>
-              <a href="${s.url_site}" target="_blank" class="text-xs text-sky-400 hover:text-sky-300 font-mono">${s.url_site} ↗</a>
+              <a href="${s.url_site}" target="_blank" class="block text-xs text-sky-400 hover:text-sky-300 font-mono truncate mt-1">${s.url_site} ↗</a>
             </div>
             ${isAdmin && s.url_admin_host ? `
-              <a href="${s.url_admin_host}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-sky-300 border border-white/15 text-xs font-medium transition">
-                <i data-lucide="code-2" class="w-3.5 h-3.5" stroke-width="1.5"></i> Editar Site (${s.plataforma_host || 'Host'}) ↗
+              <a href="${s.url_admin_host}" target="_blank" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white/[0.03] hover:border-sky-400/40 text-sky-300 border border-white/15 text-xs font-medium transition">
+                <i data-lucide="code-2" class="w-3.5 h-3.5" stroke-width="1.5"></i> Editar (${s.plataforma_host || 'Host'}) ↗
               </a>
             ` : ''}
           </div>
@@ -1527,7 +1726,7 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between text-xs text-zinc-400 pt-2 border-t border-white/[0.06] font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400 pt-2 border-t border-white/[0.06] font-mono">
             <span>LCP: <strong class="text-zinc-200">${s.lcp}</strong> • CLS: <strong class="text-zinc-200">${s.cls}</strong></span>
             <span>SSL: <strong class="text-sky-300">${s.ssl_validade}</strong></span>
           </div>
@@ -1543,27 +1742,33 @@
     function renderMaintenance() {
       const list = appState.atividades;
       const html = list.map(a => `
-        <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] flex items-start justify-between gap-4">
-          <div>
+        <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 min-w-0">
+          <div class="min-w-0 flex-1">
             <span class="px-2 py-0.5 rounded-sm text-[10px] uppercase tracking-widest font-semibold bg-sky-950/40 text-sky-300 border border-sky-400/20">${a.tipo}</span>
-            <p class="text-sm text-zinc-200 mt-1.5">${a.descricao_acao}</p>
+            <p class="text-sm text-zinc-200 mt-1.5 break-words leading-relaxed">${a.descricao_acao}</p>
           </div>
-          <span class="text-xs font-mono text-zinc-500 whitespace-nowrap">${a.data}</span>
+          <span class="text-xs font-mono text-zinc-500 shrink-0">${a.data}</span>
         </div>
       `).join('');
 
       document.getElementById('maintenance-list').innerHTML = html || '<p class="text-xs text-zinc-500">Nenhum registro encontrado.</p>';
-      document.getElementById('overview-activity-list').innerHTML = list.slice(0, 3).map(a => `
-        <div class="p-3 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs">
-          <div class="flex justify-between text-sky-400 font-semibold mb-1"><span>${a.tipo}</span><span class="text-zinc-500 font-mono font-normal">${a.data}</span></div>
-          <p class="text-zinc-300">${a.descricao_acao}</p>
-        </div>
-      `).join('');
+      document.getElementById('overview-activity-list').innerHTML = list.length
+        ? list.slice(0, 3).map(a => `
+          <div class="p-3.5 rounded-sm bg-[#07090d]/90 border border-white/[0.08] text-xs min-w-0">
+            <div class="flex items-center justify-between gap-2 text-sky-400 font-semibold mb-1">
+              <span class="truncate">${a.tipo}</span>
+              <span class="text-zinc-500 font-mono font-normal shrink-0">${a.data}</span>
+            </div>
+            <p class="text-zinc-300 break-words leading-relaxed">${a.descricao_acao}</p>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-zinc-500">Nenhuma manutenção registrada.</p>';
+
       document.getElementById('full-activity-list').innerHTML = list.map(a => `
-        <div class="relative">
+        <div class="relative min-w-0">
           <span class="w-2.5 h-2.5 rounded-full bg-sky-400 absolute -left-[25px] top-1.5"></span>
           <div class="text-xs font-mono text-zinc-500">${a.data} • ${a.tipo}</div>
-          <div class="text-sm text-zinc-200 mt-0.5">${a.descricao_acao}</div>
+          <div class="text-sm text-zinc-200 mt-0.5 break-words">${a.descricao_acao}</div>
         </div>
       `).join('');
     }
@@ -1574,29 +1779,29 @@
       const filtered = appState.chamados.filter(c => filter === 'ALL' || c.status === filter);
 
       document.getElementById('tickets-list').innerHTML = filtered.map(c => `
-        <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] space-y-2.5">
+        <div class="p-4 rounded-sm bg-[#07090d]/90 border border-white/[0.08] space-y-2.5 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="text-xs font-mono text-zinc-500">#${c.id_chamado}</span>
               <span class="px-2 py-0.5 rounded-sm bg-sky-950/40 border border-sky-400/20 text-[11px] text-sky-300 font-medium">${c.categoria}</span>
-              ${isAdmin ? `<span class="text-xs font-semibold text-sky-400">(${c.empresa})</span>` : ''}
+              ${isAdmin ? `<span class="text-xs font-semibold text-sky-400 truncate">(${c.empresa})</span>` : ''}
             </div>
-            <span class="px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold ${
+            <span class="shrink-0 px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-widest font-semibold ${
               c.status === 'Concluído' ? 'bg-sky-950/40 text-sky-300 border border-sky-400/20' :
               c.status === 'Em Andamento' ? 'bg-white/[0.05] text-zinc-200 border border-white/15' : 'bg-zinc-900 text-zinc-400 border border-white/10'
             }">${c.status}</span>
           </div>
-          <h4 class="font-semibold text-sm text-white">${c.titulo}</h4>
-          <p class="text-xs text-zinc-400">${c.descricao}</p>
+          <h4 class="font-semibold text-sm text-white break-words">${c.titulo}</h4>
+          <p class="text-xs text-zinc-400 break-words leading-relaxed">${c.descricao}</p>
           ${c.resposta_admin ? `
-            <div class="p-3 rounded-sm bg-[#080a0f] border-l-2 border-sky-400 text-xs text-zinc-300">
+            <div class="p-3 rounded-sm bg-[#080a0f] border-l-2 border-sky-400 text-xs text-zinc-300 break-words">
               <strong class="text-sky-300 block mb-0.5">Resposta do Administrador:</strong>
               ${c.resposta_admin}
             </div>
           ` : ''}
           ${isAdmin ? `
-            <div class="pt-2 border-t border-white/[0.06] flex gap-2">
-              <input id="resp-${c.id_chamado}" type="text" placeholder="Escrever resposta..." value="${c.resposta_admin || ''}" class="flex-1 px-2.5 py-1.5 rounded-sm bg-[#080a0f] border border-white/10 text-xs text-white focus:border-sky-400/50 focus:outline-none" />
+            <div class="pt-2 border-t border-white/[0.06] flex flex-wrap gap-2">
+              <input id="resp-${c.id_chamado}" type="text" placeholder="Escrever resposta..." value="${c.resposta_admin || ''}" class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-sm bg-[#080a0f] border border-white/10 text-xs text-white focus:border-sky-400/50 focus:outline-none" />
               <select id="stat-${c.id_chamado}" class="px-2 py-1.5 rounded-sm bg-[#080a0f] border border-white/10 text-xs text-white focus:border-sky-400/50 focus:outline-none">
                 <option value="Pendente" ${c.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
                 <option value="Em Andamento" ${c.status === 'Em Andamento' ? 'selected' : ''}>Em Andamento</option>
@@ -1716,7 +1921,7 @@
       await syncRealData();
     }
 
-   async function handleContactSubmit(e) {
+    async function handleContactSubmit(e) {
       e.preventDefault();
 
       const payload = {
