@@ -1315,30 +1315,38 @@
       badge.classList.toggle('hidden', pending === 0);
     }
 
-    function formatCuiabaDateTime(value) {
+   function formatCuiabaDateTime(value) {
       if (!value) return '';
-
-      // Se já vier no formato curto "DD/MM" ou "DD/MM HH:mm", mantém ou normaliza
       const str = String(value).trim();
-      const date = new Date(str);
 
-      if (Number.isNaN(date.getTime())) {
-        return str;
+      const brMatch = str.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (brMatch) {
+        const [, day, month, year, hour = '00', minute = '00', second = '00'] = brMatch;
+        const d = new Date(`${year}-${month}-${day}T${hour}:${minute}:${second}-04:00`);
+        if (!Number.isNaN(d.getTime())) {
+          const parts = new Intl.DateTimeFormat('pt-BR', {
+            timeZone: 'America/Cuiaba',
+            day: '2-digit',
+            month: '2-digit'
+          }).formatToParts(d);
+          const getPart = (type) => parts.find(p => p.type === type)?.value || '';
+          return `${getPart('day')}/${getPart('month')}`;
+        }
       }
+
+      const date = new Date(str);
+      if (Number.isNaN(date.getTime())) return str;
 
       const parts = new Intl.DateTimeFormat('pt-BR', {
         timeZone: 'America/Cuiaba',
         day: '2-digit',
-        month: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
+        month: '2-digit'
       }).formatToParts(date);
 
       const getPart = (type) => parts.find(p => p.type === type)?.value || '';
-      return `${getPart('day')}/${getPart('month')} ${getPart('hour')}:${getPart('minute')}`;
+      return `${getPart('day')}/${getPart('month')}`;
     }
-
+    
    function renderCharts() {
       try {
       const hist = appState.historico.slice(-10);
