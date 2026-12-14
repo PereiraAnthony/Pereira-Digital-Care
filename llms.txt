@@ -1,0 +1,14 @@
+# Pereira Digital Care
+> Plataforma de manutenção contínua, monitoramento de infraestrutura digital e evolução estruturada de websites, operada pela Pereira Anthony Co. | Technologies.
+
+- Fundador & Responsável Técnico: Anthony Felipe Pereira da Silva
+- URL Oficial: https://pereiraanthony.github.io/Pereira-Digital-Care/
+- Site Institucional: https://pereiraanthony.github.io/Pereira-Anthony-Co.-Technologies/
+- Contato: contato.anthonypereira@gmail.com
+- Instagram Profissional: @pereiraanthony.co
+
+## Capacidades
+- Monitoramento contínuo de disponibilidade, latência e certificados SSL/HTTPS.
+- Auditorias de performance e Core Web Vitals (Google PageSpeed Insights).
+- Manutenção preventiva, backups programados e atualizações técnicas/de conteúdo.
+- Portal interativo do cliente com chamados categorizados e modo Live Demo.
